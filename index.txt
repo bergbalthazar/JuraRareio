@@ -1,0 +1,3052 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JuraRare — Omvendt Dansk Jura-Trivia</title>
+
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="JuraRare er det daglige danske jura-spil inspireret af Mind Loft, Medrare og Krillion. Gæt de mest obskure, men 100 % juridisk korrekte paragraffer, love og Højesteretsdomme fra Lovtidende." />
+  <meta name="keywords" content="dansk jura, jura spil, jura quiz, jura trivia, lovtidende, retsinformation, grundloven, straffeloven, højesteret, jurastuderende" />
+  <meta name="author" content="JuraRare" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#FBF9F5" />
+
+  <!-- Open Graph / Deling på LinkedIn, Facebook & Beskeder -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="da_DK" />
+  <meta property="og:site_name" content="JuraRare" />
+  <meta property="og:title" content="JuraRare — Hvor dybt kan du grave i dansk jura?" />
+  <meta property="og:description" content="7 daglige juridiske spørgsmål uden svarmuligheder. Jo mere obskur din paragraf eller dom er, jo dybere når du ned i lovsamlingen." />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="JuraRare — Omvendt Dansk Jura-Trivia" />
+  <meta name="twitter:description" content="Test din juridiske paratviden mod hele Lovtidende i 7 daglige spørgsmål." />
+
+  <!-- Strukturerede data (JSON-LD) til Google Søgning -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "JuraRare",
+      "description": "Omvendt dansk jura-trivia og daglig quiz baseret på dansk lovgivning og retspraksis.",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "da"
+    }
+  </script>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Newsreader (redaktionel serif), Inter (ren UI sans), JetBrains Mono (paragraffer & procenter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Newsreader', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            loft: {
+              bg: '#FBF9F5',
+              surface: '#FFFFFF',
+              subtle: '#F4F0E8',
+              hover: '#EFEAE0',
+              border: '#E6E1D6',
+              borderStrong: '#D3CCB9',
+              ink: '#1A1917',
+              muted: '#645F57',
+              soft: '#8D877D',
+              forest: '#1E5E42',
+              forestLight: '#EAF3EE',
+              cobalt: '#23538A',
+              cobaltLight: '#EBF1F8',
+              amber: '#A86217',
+              amberLight: '#FDF3E6',
+              terracotta: '#B23B32',
+              terracottaLight: '#FBECEB',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FBF9F5;
+      color: #1A1917;
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .loft-paper {
+      background-color: #FBF9F5;
+      background-image: radial-gradient(circle at 50% 0%, rgba(235, 228, 213, 0.45) 0%, transparent 65%);
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D3CCB9;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #A69D88;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    @keyframes slideUpFade {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-reveal {
+      animation: slideUpFade 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .rarity-bar-fill {
+      transition: width 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .drill-line-fill {
+      transition: height 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .drill-head-pos {
+      transition: top 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes bedrockShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      50% { transform: translateX(4px); }
+      75% { transform: translateX(-2px); }
+    }
+
+    .animate-bedrock-shake {
+      animation: bedrockShake 0.38s ease-in-out;
+    }
+
+    .loft-card-shadow {
+      box-shadow: 0 1px 3px rgba(26, 25, 23, 0.04), 0 8px 24px -6px rgba(26, 25, 23, 0.05);
+    }
+  </style>
+</head>
+<body class="loft-paper min-h-screen flex flex-col selection:bg-loft-forest selection:text-white">
+
+  <!-- TOP NAVIGATION / HEADER (Mind Loft Daily Editorial Style) -->
+  <header class="border-b border-loft-border bg-loft-bg/90 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-4xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand / Logo (5 hurtige klik åbner admin-login) -->
+      <div class="flex items-center gap-3 cursor-pointer group select-none" onclick="app.handleLogoClick()">
+        <div class="w-9 h-9 rounded-xl bg-loft-ink text-loft-bg flex items-center justify-center font-serif font-medium text-xl shadow-sm group-hover:bg-loft-forest transition-colors">
+          §
+        </div>
+        <div class="flex flex-col sm:flex-row sm:items-baseline sm:gap-2.5">
+          <span class="font-serif font-semibold text-xl tracking-tight text-loft-ink">JuraRare</span>
+          <span id="header-date-label" class="text-xs text-loft-muted hidden sm:inline">Dansk Jura · Daglig Udfordring</span>
+        </div>
+      </div>
+
+      <!-- Mode Switcher & Hjælp -->
+      <div class="flex items-center gap-2">
+        <div class="bg-loft-subtle p-1 rounded-full border border-loft-border flex items-center gap-0.5">
+          <button id="btn-mode-daily" onclick="app.selectQuizCategory('daily')" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all">
+            Daglig quiz
+          </button>
+          <button id="btn-mode-free" onclick="app.startMode('free')" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all">
+            Fri træning
+          </button>
+        </div>
+
+        <button id="btn-admin-toggle" onclick="app.toggleAdminMode()" title="Admin / Test-tilstand" class="hidden px-3 py-2 rounded-full border border-loft-border bg-loft-surface hover:bg-loft-subtle text-loft-muted hover:text-loft-ink text-xs font-medium transition-all flex items-center gap-1.5">
+          <span>🛡️</span>
+          <span class="hidden md:inline">Admin</span>
+        </button>
+
+        <button onclick="app.openLeaderboardModal()" title="Dagens Rangliste" class="px-3 py-2 rounded-full border border-loft-border bg-loft-surface hover:bg-loft-subtle text-loft-ink text-xs font-medium transition-colors flex items-center gap-1.5">
+          <span>🏆</span>
+          <span class="hidden sm:inline">Rangliste</span>
+        </button>
+
+        <button onclick="app.toggleRulesModal(true)" title="Sådan spiller du" class="w-9 h-9 rounded-full border border-loft-border bg-loft-surface hover:bg-loft-subtle text-loft-muted hover:text-loft-ink flex items-center justify-center text-sm font-medium transition-colors">
+          ?
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ADMIN / TEST-TILSTAND PANEL (Skjult som standard) -->
+  <div id="admin-panel" class="hidden border-b border-loft-border bg-loft-subtle/95 backdrop-blur-md">
+    <div class="max-w-4xl mx-auto px-4 sm:px-8 py-4">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-full bg-loft-amberLight border border-loft-amber/20 text-loft-amber text-xs font-medium">Admin & Test</span>
+          <span class="text-xs text-loft-muted">Skift mellem dagens 10 spørgsmålssæt eller slå facit til</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="app.openCatalogModal()" class="px-3 py-1.5 rounded-full bg-loft-surface hover:bg-loft-hover border border-loft-border text-loft-ink text-xs font-medium transition-colors">
+            📚 Lovkatalog
+          </button>
+          <button onclick="app.lockAdminSession()" class="px-3 py-1.5 rounded-full bg-loft-terracottaLight hover:bg-loft-terracotta hover:text-white border border-loft-terracotta/25 text-loft-terracotta text-xs font-medium transition-colors">
+            🔒 Lås admin
+          </button>
+          <button onclick="app.toggleAdminMode()" class="px-2.5 py-1.5 rounded-full text-loft-muted hover:text-loft-ink text-xs">
+            Skjul ✕
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+        <div class="md:col-span-5 flex items-center gap-2">
+          <label for="admin-day-select" class="text-xs text-loft-muted shrink-0">Sæt:</label>
+          <select id="admin-day-select" onchange="app.selectAdminDay(this.value)" class="w-full bg-loft-surface border border-loft-border focus:border-loft-ink rounded-xl px-3 py-2 text-xs text-loft-ink outline-none">
+          </select>
+        </div>
+
+        <div class="md:col-span-4 flex items-center justify-between bg-loft-surface border border-loft-border rounded-xl px-3.5 py-2">
+          <span class="text-xs text-loft-ink">Vis reference-facit:</span>
+          <button id="btn-xray-toggle" onclick="app.toggleXray()" class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-loft-subtle text-loft-muted border border-loft-border transition-colors">
+            Fra
+          </button>
+        </div>
+
+        <div class="md:col-span-3 flex justify-end">
+          <button onclick="app.resetCurrentTestRun()" class="w-full md:w-auto px-3.5 py-2 rounded-full bg-loft-surface hover:bg-loft-hover border border-loft-border text-loft-ink text-xs font-medium transition-colors">
+            ↺ Start forfra
+          </button>
+        </div>
+      </div>
+
+      <!-- Valgfri Gemini API-nøgle eller offentlig Proxy-URL (gemmes kun lokalt i browseren) -->
+      <div class="mt-3 pt-3 border-t border-loft-border flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+        <label for="admin-api-key-input" class="text-xs text-loft-muted shrink-0">🔑 API-nøgle / Proxy-URL:</label>
+        <input
+          type="password"
+          id="admin-api-key-input"
+          placeholder="Indsæt Gemini API-nøgle eller https://din-proxy.workers.dev..."
+          class="flex-1 bg-loft-surface border border-loft-border focus:border-loft-ink rounded-xl px-3 py-1.5 text-xs font-mono text-loft-ink outline-none"
+        />
+        <button onclick="app.saveCustomApiKey()" class="px-3.5 py-1.5 rounded-full bg-loft-ink hover:bg-loft-forest text-white text-xs font-medium transition-colors shrink-0">
+          Gem
+        </button>
+        <span id="api-key-status" class="text-[11px] font-mono text-loft-muted shrink-0"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTAINER -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-8 py-6 sm:py-10 flex flex-col gap-5">
+    
+    <!-- MIND LOFT FAG-QUIZ VÆLGER (7 dedikerede spor med 7 spørgsmål hver) -->
+    <section aria-label="Vælg fag-quiz" class="flex flex-col gap-2">
+      <div class="flex items-center justify-between px-1">
+        <span class="text-xs font-medium text-loft-muted">Vælg quiz-spor (7 spørgsmål pr. quiz)</span>
+        <span id="active-track-counter" class="text-[11px] font-mono text-loft-soft">7 spor tilgængelige</span>
+      </div>
+      <div id="quiz-category-bar" class="flex items-center gap-2 overflow-x-auto pb-1.5 pt-0.5 no-scrollbar"></div>
+    </section>
+
+    <!-- MIND LOFT STATUS- OG RUNDELINJE -->
+    <div id="status-bar" class="flex flex-wrap items-center justify-between gap-4 px-1">
+      <div class="flex items-center gap-3">
+        <div id="round-pills" class="flex items-center gap-1.5"></div>
+        <span id="mode-badge" class="text-xs text-loft-muted font-medium">
+          Daglig Udfordring #1 (7 spørgsmål)
+        </span>
+      </div>
+
+      <div class="flex items-center gap-4 ml-auto">
+        <div class="flex items-center gap-1.5" title="Tilbageværende forsøg">
+          <span class="text-xs text-loft-muted mr-1">Forsøg</span>
+          <div id="lives-container" class="flex items-center gap-1 text-sm"></div>
+        </div>
+        <div class="h-4 w-px bg-loft-border"></div>
+        <div id="total-score-display" class="font-mono text-sm font-semibold text-loft-ink">
+          0 m <span class="text-xs font-normal text-loft-muted">(0,0 pt)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- HOVEDKORT (Lyst Mind Loft Puzzle Board) -->
+    <section id="game-card" class="bg-loft-surface border border-loft-border rounded-3xl loft-card-shadow p-6 sm:p-9 transition-all">
+      
+      <!-- Retsområde Pill -->
+      <div class="mb-3.5 flex items-center gap-2">
+        <span id="question-domain" class="inline-flex items-center gap-1.5 text-xs font-medium text-loft-forest bg-loft-forestLight border border-loft-forest/15 px-3 py-1 rounded-full">
+          FORFATNINGSRET
+        </span>
+      </div>
+
+      <!-- Spørgsmål -->
+      <h1 id="question-title" class="font-serif text-2xl sm:text-[32px] font-normal text-loft-ink leading-[1.25] tracking-tight mb-7">
+        Indlæser spørgsmål...
+      </h1>
+
+      <!-- TO-KOLONNE LAYOUT: SVARFELT & Dybde-måler -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- VENSTRE: SVARFELT & RESULTAT -->
+        <div class="lg:col-span-7 flex flex-col">
+          <div id="search-section" class="mb-5">
+            <form id="answer-form" onsubmit="app.handleFormSubmit(event)" class="flex flex-col sm:flex-row gap-2.5">
+              <div class="relative flex-1">
+                <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-loft-muted font-serif text-lg">
+                  §
+                </div>
+                <input 
+                  type="text" 
+                  id="answer-search" 
+                  autocomplete="off"
+                  autocorrect="off"
+                  spellcheck="false"
+                  placeholder="Skriv dit svar her..." 
+                  class="w-full bg-loft-bg border border-loft-borderStrong focus:bg-white focus:border-loft-ink focus:ring-4 focus:ring-loft-ink/5 rounded-2xl pl-10 pr-4 py-3.5 text-base text-loft-ink placeholder-loft-soft outline-none transition-all"
+                />
+              </div>
+              <button 
+                type="submit"
+                id="btn-submit-answer"
+                class="px-6 py-3.5 rounded-2xl bg-loft-ink hover:bg-loft-forest disabled:opacity-40 disabled:cursor-not-allowed text-white font-medium text-sm sm:text-base shadow-sm transition-all shrink-0"
+              >
+                Indsend
+              </button>
+            </form>
+            
+            <p id="format-hint" class="mt-2.5 text-xs text-loft-muted pl-1">
+              Format: [Lovnavn] § [nr.]
+            </p>
+          </div>
+
+          <!-- BLØD LOADING-INDIKATOR -->
+          <div id="ai-evaluating-banner" class="hidden mb-4 rounded-2xl border border-loft-border bg-loft-subtle/70 p-4 animate-reveal">
+            <div class="flex items-center gap-3">
+              <div class="w-4 h-4 border-2 border-loft-forest border-t-transparent rounded-full animate-spin shrink-0"></div>
+              <div class="text-xs sm:text-sm text-loft-ink">
+                Slår op i Lovtidende og vurderer svarets sjældenhed...
+              </div>
+            </div>
+          </div>
+
+          <!-- FEEDBACK-HISTORIK -->
+          <div id="guess-history" class="space-y-3.5"></div>
+        </div>
+
+        <!-- HØJRE: LOVSAMLING / BOG-DYBDEMÅLER (Mind Loft Bogsnit & Læsebånd) -->
+        <div class="lg:col-span-5">
+          <div id="stratigraphy-panel" class="bg-loft-bg border border-loft-border rounded-2xl p-5">
+            <div class="flex items-baseline justify-between mb-4">
+              <div>
+                <div class="text-xs font-semibold text-loft-ink flex items-center gap-1.5">
+                  <span>📖</span>
+                  <span>Dybde i lovsamlingen</span>
+                </div>
+                <div id="drill-layer-badge" class="text-[11px] text-loft-muted mt-0.5">Opslået på forsiden</div>
+              </div>
+              <div id="drill-depth-readout" class="font-mono text-2xl font-semibold text-loft-ink">0 m</div>
+            </div>
+
+            <!-- Bogsnit med bogryg, kapitelfaner og læsebånd -->
+            <div class="relative pl-10">
+              <!-- Dybde-skala langs bogryggen -->
+              <div class="absolute left-0 top-0 bottom-0 w-8 flex flex-col justify-between text-[10px] font-mono text-loft-soft py-1.5 select-none">
+                <span>0 m</span>
+                <span>150 m</span>
+                <span>300 m</span>
+                <span class="text-loft-forest font-semibold">500 m</span>
+              </div>
+
+              <!-- Indbundet Lovsamling (bogomslag + bogblok + faneblade) -->
+              <div id="strata-shaft" class="relative h-[288px] rounded-r-2xl rounded-l-md border-2 border-[#7A2E28] bg-[#FDFBF7] shadow-sm overflow-hidden flex">
+                
+                <!-- Venstre Bogryg (Klassisk rødbrun/bordeaux Karnov-bogryg med guldstreger) -->
+                <div class="w-4 shrink-0 bg-gradient-to-r from-[#5D201B] via-[#7A2E28] to-[#682520] border-r border-[#4B1814] flex flex-col justify-between py-4 items-center select-none">
+                  <span class="w-2.5 h-px bg-[#D9B46F]/70"></span>
+                  <span class="w-2.5 h-px bg-[#D9B46F]/70"></span>
+                  <span class="w-2.5 h-px bg-[#D9B46F]/70"></span>
+                  <span class="w-2.5 h-px bg-[#D9B46F]/70"></span>
+                </div>
+
+                <!-- Bogens sider & kapitelfaner -->
+                <div class="relative flex-1 flex flex-col" style="background-image: repeating-linear-gradient(to bottom, transparent 0px, transparent 5px, rgba(211, 204, 185, 0.25) 6px);">
+                  
+                  <!-- Kapitel 1: Forord & Overflade -->
+                  <div class="h-[12%] bg-[#F7F4EC]/85 border-b border-loft-border/80 px-3 flex items-center justify-between">
+                    <span class="font-serif italic text-[11px] text-loft-muted">Forord · Pensum</span>
+                    <span class="text-[9px] font-mono text-loft-soft bg-white/90 px-1.5 py-0.5 rounded-l border border-r-0 border-loft-border">&gt;25%</span>
+                  </div>
+
+                  <!-- Kapitel 2: Lovsamlingen -->
+                  <div class="h-[20%] bg-[#EEF4FA]/75 border-b border-loft-border/80 px-3 flex items-center justify-between">
+                    <span class="font-serif text-[11px] text-loft-cobalt">I. Hovedlove</span>
+                    <span class="text-[9px] font-mono text-loft-cobalt bg-white/90 px-1.5 py-0.5 rounded-l border border-r-0 border-loft-cobalt/20">12–25%</span>
+                  </div>
+
+                  <!-- Kapitel 3: Karnovs Fodnoter -->
+                  <div class="h-[24%] bg-[#EBF5F0]/80 border-b border-loft-border/80 px-3 flex items-center justify-between">
+                    <span class="font-serif text-[11px] text-loft-forest">II. Karnovs fodnoter</span>
+                    <span class="text-[9px] font-mono text-loft-forest bg-white/90 px-1.5 py-0.5 rounded-l border border-r-0 border-loft-forest/20">4–12%</span>
+                  </div>
+
+                  <!-- Kapitel 4: Arkivkælderen -->
+                  <div class="h-[24%] bg-[#FDF4E7]/85 border-b border-loft-border/80 px-3 flex items-center justify-between">
+                    <span class="font-serif text-[11px] text-loft-amber">III. Særlovgivning</span>
+                    <span class="text-[9px] font-mono text-loft-amber bg-white/90 px-1.5 py-0.5 rounded-l border border-r-0 border-loft-amber/20">1–4%</span>
+                  </div>
+
+                  <!-- Kapitel 5: Retsvidenskabens Afgrund -->
+                  <div class="h-[20%] bg-[#F3EFFB]/90 px-3 flex items-center justify-between">
+                    <span class="font-serif font-medium text-[11px] text-[#53389E]">IV. Obskure guldkorn 💎</span>
+                    <span class="text-[9px] font-mono text-[#53389E] bg-white/90 px-1.5 py-0.5 rounded-l border border-r-0 border-[#53389E]/20">&lt;1%</span>
+                  </div>
+
+                  <!-- Bogmærkebånd (Læsebånd der glider ned gennem midten af bogens sider) -->
+                  <div class="absolute inset-y-0 left-1/2 -translate-x-1/2 w-1.5 pointer-events-none">
+                    <div id="drill-line-fill" class="w-full bg-gradient-to-b from-[#9E2A2B] to-loft-forest drill-line-fill rounded-b-sm shadow-sm" style="height: 0%;"></div>
+                  </div>
+
+                  <!-- Bogmærke-spids / Læsemærke (centreret midt på bogen) -->
+                  <div id="drill-head" class="drill-head-pos absolute left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 pointer-events-none" style="top: 6%;">
+                    <div id="drill-head-badge" class="w-6 h-6 rounded-full bg-white border-2 border-[#7A2E28] text-[#7A2E28] flex items-center justify-center text-[10px] shadow-sm font-serif">
+                      §
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+
+            <div id="drill-status-footer" class="mt-3 pt-2.5 border-t border-loft-border flex items-center justify-between text-[11px] text-loft-muted">
+              <span>Side / Dybde: 0 / 500 m</span>
+              <span id="drill-percentile-text">Klar til opslag</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ADMIN RØNTGENSYN PANEL -->
+      <div id="admin-xray-box" class="hidden mt-7 bg-loft-subtle/80 border border-loft-borderStrong rounded-2xl p-4 sm:p-5 animate-reveal">
+        <div class="flex items-center justify-between pb-2.5 mb-3 border-b border-loft-border">
+          <span class="text-loft-amber text-xs font-semibold">👁️ Reference-eksempler (klik for at indsætte)</span>
+        </div>
+        <div id="admin-xray-content" class="space-y-2 max-h-72 overflow-y-auto pr-1"></div>
+      </div>
+
+      <!-- HANDLINGSKNAPPER EFTER RUNDE -->
+      <div id="round-actions" class="hidden mt-8 pt-6 border-t border-loft-border flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <button onclick="app.toggleAllAnswersDrawer()" id="btn-inspect-answers" class="px-5 py-3 rounded-full bg-loft-subtle hover:bg-loft-hover border border-loft-border text-loft-ink text-sm font-medium transition-all flex items-center justify-center gap-2">
+          <span>📜</span>
+          <span>Se reference-eksempler</span>
+        </button>
+
+        <button onclick="app.nextRound()" id="btn-next-round" class="px-6 py-3 rounded-full bg-loft-ink hover:bg-loft-forest text-white font-medium text-sm sm:text-base shadow-sm transition-all flex items-center justify-center gap-2">
+          <span id="btn-next-round-text">Næste spørgsmål</span>
+          <span>→</span>
+        </button>
+      </div>
+
+      <!-- OVERSIGT OVER REFERENCE-SVAR -->
+      <div id="all-answers-drawer" class="hidden mt-5 bg-loft-bg border border-loft-border rounded-2xl p-5 animate-reveal">
+        <h3 class="font-serif text-xl font-medium text-loft-ink mb-3">Udvalgte eksempler & lovgrundlag</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <div class="text-xs font-semibold text-loft-forest mb-2">Gyldige eksempler</div>
+            <div id="drawer-valid-list" class="space-y-2 max-h-72 overflow-y-auto pr-1"></div>
+          </div>
+          <div>
+            <div class="text-xs font-semibold text-loft-terracotta mb-2">Typiske fælder</div>
+            <div id="drawer-trap-list" class="space-y-2 max-h-72 overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLUT-RESULTAT / OVERSIGT FOR DAGLIG UDFORDRING -->
+    <section id="summary-card" class="hidden bg-loft-surface border border-loft-border rounded-3xl p-6 sm:p-10 loft-card-shadow animate-reveal">
+      <div class="text-center max-w-lg mx-auto mb-8">
+        <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-loft-forestLight text-loft-forest text-2xl mb-3">
+          ⚖️
+        </div>
+        <h2 class="font-serif text-3xl font-normal text-loft-ink mb-1.5">Dagens Resultat</h2>
+        <p id="summary-subtitle" class="text-sm text-loft-muted">Her er dit samlede overblik efter dagens 7 spørgsmål.</p>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mb-7">
+        <div class="bg-loft-bg border border-loft-border rounded-2xl p-4 text-center">
+          <div class="text-xs text-loft-muted mb-1">Samlet dybde</div>
+          <div id="sum-total-depth" class="font-mono text-xl sm:text-2xl font-semibold text-loft-forest">0 m</div>
+          <div class="text-[11px] text-loft-soft">af 3.500 m</div>
+        </div>
+        <div class="bg-loft-bg border border-loft-border rounded-2xl p-4 text-center">
+          <div class="text-xs text-loft-muted mb-1">Samlet score</div>
+          <div id="sum-total-score" class="font-mono text-xl sm:text-2xl font-semibold text-loft-ink">0,0</div>
+          <div class="text-[11px] text-loft-soft">af 700 pt</div>
+        </div>
+        <div class="bg-loft-bg border border-loft-border rounded-2xl p-4 text-center">
+          <div class="text-xs text-loft-muted mb-1">Gns. sjældenhed</div>
+          <div id="sum-avg-rarity" class="font-mono text-xl sm:text-2xl font-semibold text-loft-cobalt">0,0%</div>
+          <div class="text-[11px] text-loft-soft">lavere er bedre</div>
+        </div>
+        <div class="bg-loft-bg border border-loft-border rounded-2xl p-4 text-center">
+          <div class="text-xs text-loft-muted mb-1">Titel</div>
+          <div id="sum-rank" class="font-serif text-base sm:text-lg font-medium text-loft-ink leading-tight mt-0.5">Højesteretsdommer</div>
+        </div>
+      </div>
+
+      <div class="bg-loft-bg border border-loft-border rounded-2xl p-5 mb-6">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-semibold text-loft-ink">Boreprofil pr. runde</span>
+          <span id="sum-avg-depth-label" class="text-xs font-mono text-loft-muted">Gns. dybde: 0 m</span>
+        </div>
+        <div id="summary-depth-bars" class="space-y-3"></div>
+      </div>
+
+      <div id="summary-rounds-list" class="space-y-2.5 mb-7"></div>
+
+      <!-- DAGENS RANGLISTE & PLACERING -->
+      <div class="bg-loft-bg border border-loft-border rounded-2xl p-5 mb-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-base">🏆</span>
+              <h3 class="font-serif text-xl font-normal text-loft-ink">Dagens Rangliste</h3>
+            </div>
+            <p id="leaderboard-rank-summary" class="text-xs text-loft-muted mt-0.5">Se hvordan du placerer dig i forhold til dagens øvrige spillere.</p>
+          </div>
+          <span id="leaderboard-sync-badge" class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-white border border-loft-border text-loft-muted">
+            Live oversigt
+          </span>
+        </div>
+
+        <form onsubmit="app.submitLeaderboardScore(event)" class="flex flex-col sm:flex-row gap-2 mb-4">
+          <input
+            type="text"
+            id="leaderboard-name-input"
+            maxlength="28"
+            placeholder="Dit kaldenavn på ranglisten (f.eks. Stud.jur. Anna)..."
+            class="flex-1 bg-white border border-loft-borderStrong focus:border-loft-ink rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-loft-ink outline-none"
+          />
+          <button type="submit" id="btn-save-leaderboard" class="px-4 py-2.5 rounded-xl bg-loft-forest hover:bg-loft-ink text-white text-xs sm:text-sm font-medium transition-colors shrink-0">
+            Opdater placering
+          </button>
+        </form>
+
+        <div id="summary-leaderboard-list" class="space-y-2"></div>
+      </div>
+
+      <div class="bg-loft-bg border border-loft-border rounded-2xl p-4 mb-6">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-medium text-loft-muted">Del dit resultat</span>
+          <span id="copy-confirmation" class="text-xs font-medium text-loft-forest opacity-0 transition-opacity">✓ Kopieret</span>
+        </div>
+        <pre id="share-preview" class="font-mono text-xs text-loft-ink bg-white p-3.5 rounded-xl border border-loft-border whitespace-pre-wrap select-all"></pre>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3 justify-center">
+        <button onclick="app.copyShareResult()" class="px-6 py-3.5 rounded-full bg-loft-ink hover:bg-loft-forest text-white font-medium text-sm sm:text-base transition-all flex items-center justify-center gap-2">
+          <span>📋</span>
+          <span>Kopiér resultat</span>
+        </button>
+        <button onclick="app.startMode('free')" class="px-6 py-3.5 rounded-full bg-loft-subtle hover:bg-loft-hover border border-loft-border text-loft-ink font-medium text-sm sm:text-base transition-all flex items-center justify-center gap-2">
+          <span>🎲</span>
+          <span>Spil Fri Træning</span>
+        </button>
+      </div>
+
+      <!-- Prøv også de andre fag-quizzes -->
+      <div class="mt-8 pt-6 border-t border-loft-border">
+        <div class="text-xs font-medium text-loft-muted text-center mb-3">Prøv en af de øvrige fag-quizzes</div>
+        <div id="summary-other-tracks" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="py-6 px-4 text-center text-xs text-loft-soft">
+    <p>JuraRare · Omvendt dansk jura-trivia i Mind Loft-stil</p>
+  </footer>
+
+  <!-- REGLER MODAL -->
+  <div id="rules-modal" class="hidden fixed inset-0 z-50 bg-loft-ink/35 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-loft-surface border border-loft-border rounded-3xl max-w-lg w-full p-6 sm:p-8 loft-card-shadow animate-reveal">
+      <div class="flex items-center justify-between pb-3 mb-4 border-b border-loft-border">
+        <h2 class="font-serif text-2xl font-normal text-loft-ink">Sådan spiller du JuraRare</h2>
+        <button onclick="app.toggleRulesModal(false)" class="w-8 h-8 rounded-full bg-loft-subtle hover:bg-loft-hover text-loft-muted flex items-center justify-center">✕</button>
+      </div>
+      
+      <div class="space-y-3.5 text-sm text-loft-muted leading-relaxed">
+        <p>
+          I <strong class="text-loft-ink font-semibold">JuraRare</strong> får du <strong class="text-loft-ink font-semibold">ingen svarmuligheder</strong>. Du skal selv skrive et 100 % juridisk korrekt svar fra hukommelsen, som færrest mulige andre jurister ville komme i tanke om.
+        </p>
+        <div class="bg-loft-bg border border-loft-border rounded-2xl p-4 space-y-2.5 text-xs sm:text-sm">
+          <div class="flex items-start gap-2.5">
+            <span class="text-[#53389E] font-mono font-semibold shrink-0">400–500 m</span>
+            <span><strong class="text-loft-ink">Obskure guldkorn (&lt; 1 %):</strong> Ultra-sjælden retsregel – giver <span class="font-mono text-loft-forest font-medium">99–100 point</span>.</span>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <span class="text-loft-forest font-mono font-semibold shrink-0">150–400 m</span>
+            <span><strong class="text-loft-ink">Karnovs Fodnoter & Særlovgivning (1–12 %):</strong> Stærk specialviden – giver <span class="font-mono text-loft-forest font-medium">88–98 point</span>.</span>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <span class="text-loft-cobalt font-mono font-semibold shrink-0">0–150 m</span>
+            <span><strong class="text-loft-ink">Forord & Hovedlove (&gt; 12 %):</strong> Rigtigt, men almindeligt pensum – giver <span class="font-mono text-loft-forest font-medium">10–87 point</span>.</span>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <span class="text-loft-terracotta font-mono font-semibold shrink-0">AFVIST</span>
+            <span><strong class="text-loft-ink">Forkert svar / juridisk fælde:</strong> Bogmærket afvises ved bogbindet, og du mister et af dine 3 forsøg.</span>
+          </div>
+        </div>
+        <p class="text-xs text-loft-soft">
+          Vores juridiske vurderingsmotor prøver dit svar mod hele Lovtidende og godkender ethvert gyldigt dansk lov-, paragraf- eller domssvar, der opfylder spørgsmålet.
+        </p>
+      </div>
+
+      <button onclick="app.toggleRulesModal(false)" class="mt-6 w-full py-3 rounded-full bg-loft-ink hover:bg-loft-forest text-white font-medium text-sm transition-colors">
+        Forstået — lad os gå i gang
+      </button>
+    </div>
+  </div>
+
+  <!-- ADMIN LOVGRUNDLAGS-KATALOG MODAL -->
+  <div id="catalog-modal" class="hidden fixed inset-0 z-50 bg-loft-ink/40 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-loft-surface border border-loft-border rounded-3xl max-w-4xl w-full max-h-[90vh] flex flex-col loft-card-shadow animate-reveal">
+      <div class="p-5 sm:p-6 border-b border-loft-border flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-loft-amberLight text-loft-amber font-mono text-xs font-medium">ADMIN KATALOG</span>
+            <h2 class="font-serif text-xl sm:text-2xl font-normal text-loft-ink">Samlet Lovgrundlags- & Quizoversigt</h2>
+          </div>
+          <p class="text-xs text-loft-muted mt-1">Alle 10 daglige sæt (7 spørgsmål pr. dag) med nøjagtige paragraffer, ordlyd, retspraksis og fælde-begrundelser.</p>
+        </div>
+        <button onclick="app.closeCatalogModal()" class="w-9 h-9 rounded-full bg-loft-subtle hover:bg-loft-hover text-loft-muted flex items-center justify-center">✕</button>
+      </div>
+
+      <div class="px-5 sm:px-6 py-3 bg-loft-bg border-b border-loft-border flex flex-col sm:flex-row gap-2">
+        <input type="text" id="catalog-filter-input" oninput="app.renderCatalogModal(this.value)" placeholder="Filtrer på retsområde, spørgsmål, paragraf eller lov..." class="flex-1 bg-white border border-loft-border focus:border-loft-ink rounded-xl px-3.5 py-2 text-xs sm:text-sm text-loft-ink outline-none">
+        <select id="catalog-day-filter" onchange="app.renderCatalogModal(document.getElementById('catalog-filter-input').value)" class="bg-white border border-loft-border rounded-xl px-3 py-2 text-xs font-mono text-loft-ink outline-none">
+          <option value="all">Alle daglige sæt (7 spørgsmål pr. dag)</option>
+          <option value="0">Dag 1 (7 spørgsmål)</option>
+          <option value="1">Dag 2 (7 spørgsmål)</option>
+          <option value="2">Dag 3 (7 spørgsmål)</option>
+          <option value="3">Dag 4 (7 spørgsmål)</option>
+          <option value="4">Dag 5 (7 spørgsmål)</option>
+          <option value="5">Dag 6 (7 spørgsmål)</option>
+          <option value="6">Dag 7 (7 spørgsmål)</option>
+          <option value="7">Dag 8 (7 spørgsmål)</option>
+          <option value="8">Dag 9 (7 spørgsmål)</option>
+          <option value="9">Dag 10 (7 spørgsmål)</option>
+        </select>
+      </div>
+
+      <div id="catalog-modal-body" class="p-5 sm:p-6 overflow-y-auto space-y-5 flex-1 bg-loft-bg/50"></div>
+    </div>
+  </div>
+
+  <!-- ADMIN LOGIN MODAL (Adgangskodebeskyttelse) -->
+  <div id="admin-login-modal" class="hidden fixed inset-0 z-50 bg-loft-ink/40 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-loft-surface border border-loft-border rounded-3xl max-w-sm w-full p-6 sm:p-7 loft-card-shadow animate-reveal">
+      <div class="flex items-center justify-between pb-3 mb-4 border-b border-loft-border">
+        <div class="flex items-center gap-2">
+          <span class="text-base">🔐</span>
+          <h2 class="font-serif text-xl font-normal text-loft-ink">Admin-adgang</h2>
+        </div>
+        <button onclick="app.closeAdminLoginModal()" class="w-8 h-8 rounded-full bg-loft-subtle hover:bg-loft-hover text-loft-muted flex items-center justify-center">✕</button>
+      </div>
+      <p class="text-xs text-loft-muted leading-relaxed mb-4">
+        Indtast din administrator-adgangskode (<span class="font-mono text-loft-ink">JuraAdmin2026!</span>) for at låse op for test-sæt, facit og lovkatalog.
+      </p>
+
+      <form onsubmit="app.submitAdminLogin(event)" class="space-y-3">
+        <input
+          type="password"
+          id="admin-password-input"
+          autocomplete="current-password"
+          placeholder="Adgangskode..."
+          class="w-full bg-loft-bg border border-loft-borderStrong focus:bg-white focus:border-loft-ink rounded-2xl px-4 py-3 text-sm text-loft-ink outline-none"
+        />
+        <div id="admin-login-error" class="hidden text-xs text-loft-terracotta font-medium">
+          Forkert adgangskode. Prøv igen.
+        </div>
+        <button type="submit" class="w-full py-3 rounded-full bg-loft-ink hover:bg-loft-forest text-white font-medium text-sm transition-colors">
+          Lås op
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- RANGLISTE MODAL (Kan åbnes når som helst fra toppen) -->
+  <div id="leaderboard-modal" class="hidden fixed inset-0 z-50 bg-loft-ink/40 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-loft-surface border border-loft-border rounded-3xl max-w-xl w-full max-h-[85vh] flex flex-col loft-card-shadow animate-reveal">
+      <div class="p-5 sm:p-6 border-b border-loft-border flex items-center justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-lg">🏆</span>
+            <h2 class="font-serif text-2xl font-normal text-loft-ink">Dagens Rangliste</h2>
+          </div>
+          <p id="modal-leaderboard-subtitle" class="text-xs text-loft-muted mt-0.5">Sammenlign din dybde og score med andre spillere i dag.</p>
+        </div>
+        <button onclick="app.closeLeaderboardModal()" class="w-9 h-9 rounded-full bg-loft-subtle hover:bg-loft-hover text-loft-muted flex items-center justify-center">✕</button>
+      </div>
+      <div id="modal-leaderboard-body" class="p-5 sm:p-6 overflow-y-auto space-y-2 flex-1"></div>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT APPLIKATIONSLOGIK & JURIDISK DATABASE -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, doc, setDoc, onSnapshot, increment } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const DEFAULT_PROXY_URL = '/api/evaluate';
+
+    /**
+     * DEDIKEREDE FAG-QUIZ SPOR (Mind Loft kategori-oversigt)
+     */
+    const QUIZ_TRACKS = [
+      { id: 'daily', name: 'Daglig Udfordring', icon: '⚖️', shortDesc: '7 blandede spørgsmål i dag' },
+      { id: 'strafferet', name: 'Strafferet', icon: '🔒', shortDesc: 'Straffeloven & straffeproces' },
+      { id: 'forvaltningsret', name: 'Forvaltningsret', icon: '🏛️', shortDesc: 'FVL, OFL & kommunalret' },
+      { id: 'formueret', name: 'Formueret', icon: '📜', shortDesc: 'Aftale-, købe- & erstatningsret' },
+      { id: 'menneskerettigheder', name: 'Menneskerettigheder', icon: '🕊️', shortDesc: 'EMRK, Charter & Grundloven' },
+      { id: 'familie_arveret', name: 'Familie- & Arveret', icon: '🏡', shortDesc: 'Arveloven, ægtepagt & børn' },
+      { id: 'forfatning_eu', name: 'Forfatnings- & EU-ret', icon: '🇪🇺', shortDesc: 'Grundloven, Højesteret & EU' }
+    ];
+
+    /**
+     * KOMPLET SPØRGSMÅLSDATABASE (21 gennemarbejdede juridiske spørgsmål med dybt lovgrundlag)
+     */
+    const QUESTIONS_DB = [
+      {
+        id: 'q_grl_frihed',
+        track: 'forfatning_eu',
+        domain: 'STATSFORFATNINGSRET',
+        title: 'Nævn en frihedsrettighed i Grundlovens kapitel VII eller VIII (fra § 66 til § 85)',
+        formatHint: 'Format: Grundlovens § [nr.]',
+        aiCriteria: 'Skal være en gældende paragraf i Danmarks Riges Grundlov af 5. juni 1953 i kapitel VII eller VIII (§§ 66–85).',
+        candidates: [
+          {
+            label: 'Grundlovens § 77 — Ytringsfrihed og censurforbud',
+            aliases: ['grundlovens § 77', 'grl § 77', 'grundloven § 77', '§ 77'],
+            valid: true,
+            rarity: 42.0,
+            lovgrundlag: {
+              hjemmel: 'Danmarks Riges Grundlov (lov nr. 169 af 5. juni 1953) § 77',
+              ordlyd: '»Enhver er berettiget til på tryk, i skrift og tale at offentliggøre sine tanker, dog under ansvar for domstolene. Censur og andre forebyggende forholdsregler kan ingensinde påny indføres.«',
+              praksis: 'Værner om den formelle ytringsfrihed (forbud mod forhåndscensur). Almindelig kerneviden i statsret.'
+            }
+          },
+          {
+            label: 'Grundlovens § 70 — Tros- og herkomstlighed',
+            aliases: ['grundlovens § 70', 'grl § 70', 'grundloven § 70', '§ 70'],
+            valid: true,
+            rarity: 11.4,
+            lovgrundlag: {
+              hjemmel: 'Danmarks Riges Grundlov (lov nr. 169 af 5. juni 1953) § 70',
+              ordlyd: '»Ingen kan på grund af sin trosbekendelse eller afstamning berøves adgang til den fulde nydelse af borgerlige og politiske rettigheder eller unddrage sig opfyldelsen af nogen almindelig borgerpligt.«',
+              praksis: 'Grundlovens diskriminationsforbud vedrørende trosbekendelse og afstamning.'
+            }
+          },
+          {
+            label: 'Grundlovens § 85 — Indskrænkninger for forsvarsmagten',
+            aliases: ['grundlovens § 85', 'grl § 85', 'grundloven § 85', '§ 85'],
+            valid: true,
+            rarity: 0.7,
+            lovgrundlag: {
+              hjemmel: 'Danmarks Riges Grundlov (lov nr. 169 af 5. juni 1953) § 85',
+              ordlyd: '»For forsvarsmagten er de i §§ 71, 78 og 79 givne bestemmelser kun anvendelige med de indskrænkninger, der følger af de militære loves forskrifter.«',
+              praksis: 'Ultra-obskur afsluttende særregel i kapitel VIII, der modificerer frihedsrettigheder for militært personel.'
+            }
+          },
+          {
+            label: 'Grundlovens § 63 — Domstolsprøvelse af forvaltningen (Fælde: Kapitel VI)',
+            aliases: ['grundlovens § 63', 'grl § 63', '§ 63'],
+            valid: false,
+            rarity: 0,
+            lovgrundlag: {
+              hjemmel: 'Grundlovens § 63 (placeret i kapitel VI om domstolene)',
+              ordlyd: '»Domstolene er berettigede til at påkende ethvert spørgsmål om øvrighedsmyndighedens grænser.«',
+              praksis: 'Fælde: § 63 står i kapitel VI om den dømmende magt — ikke i frihedsrettighedskapitlerne VII–VIII (§§ 66–85).'
+            }
+          }
+        ]
+      },
+      {
+        id: 'q_strl_livstid',
+        track: 'strafferet',
+        domain: 'STRAFFERET',
+        title: 'Nævn en paragraf i Straffeloven, der hjemler fængsel på livstid',
+        formatHint: 'Format: Straffelovens § [nr.]',
+        aiCriteria: 'Skal være en gældende bestemmelse i Straffeloven (lbkg. nr. 1145 af 5. november 2024), der direkte hjemler straf af fængsel på livstid.',
+        candidates: [
+          {
+            label: 'Straffelovens § 237 — Manddrab',
+            aliases: ['straffelovens § 237', 'strl § 237', 'straffeloven § 237', '§ 237'],
+            valid: true,
+            rarity: 45.0,
+            lovgrundlag: {
+              hjemmel: 'Straffeloven (lbkg. nr. 1145 af 5. november 2024) § 237',
+              ordlyd: '»Den, som dræber en anden, straffes for manddrab med fængsel fra 5 år indtil på livstid.«',
+              praksis: 'Den klassiske livstidsbestemmelse i Straffelovens kapitel 25.'
+            }
+          },
+          {
+            label: 'Straffelovens § 180 — Kvalificeret brandstiftelse',
+            aliases: ['straffelovens § 180', 'strl § 180', 'straffeloven § 180', '§ 180'],
+            valid: true,
+            rarity: 9.2,
+            lovgrundlag: {
+              hjemmel: 'Straffeloven (lbkg. nr. 1145 af 5. november 2024) § 180',
+              ordlyd: '»Sætter nogen ild til ejendom eller skib under sådanne omstændigheder, at han indser, at andres liv derved udsættes for overhængende fare ... straffes han med fængsel indtil på livstid.«',
+              praksis: 'Almenfarlig forbrydelse i kapitel 20 med livstidsramme.'
+            }
+          },
+          {
+            label: 'Straffelovens § 102 — Bistand til fjenden under krig eller besættelse',
+            aliases: ['straffelovens § 102', 'strl § 102', 'straffeloven § 102', '§ 102'],
+            valid: true,
+            rarity: 1.9,
+            lovgrundlag: {
+              hjemmel: 'Straffeloven (lbkg. nr. 1145 af 5. november 2024) § 102, stk. 1',
+              ordlyd: '»Den, som under krig eller besættelse yder fjenden bistand ved råd eller dåd ... straffes med fængsel indtil på livstid.«',
+              praksis: 'Sjældent citeret bestemmelse i kapitel 12 om landsforræderi.'
+            }
+          }
+        ]
+      },
+      {
+        id: 'q_strl_medvirken_forsoeg',
+        track: 'strafferet',
+        domain: 'STRAFFERET · ALMINDELIG DEL',
+        title: 'Nævn en paragraf i Straffelovens kapitel 4 (forsøg og medvirken) eller kapitel 5 (straffrihedsgrunde)',
+        formatHint: 'Format: Straffelovens § [nr.]',
+        aiCriteria: 'Skal være en gældende paragraf i Straffelovens kapitel 4 (§§ 21–24) eller kapitel 5 (§§ 25–30).',
+        candidates: [
+          {
+            label: 'Straffelovens § 21 — Forsøg på forbrydelse',
+            aliases: ['straffelovens § 21', 'strl § 21', '§ 21'],
+            valid: true,
+            rarity: 36.0,
+            lovgrundlag: {
+              hjemmel: 'Straffeloven § 21, stk. 1',
+              ordlyd: '»Handlinger, som sigter til at fremme eller bevirke udførelsen af en forbrydelse, straffes, når denne ikke fuldbyrdes, som forsøg.«',
+              praksis: 'Danmark har et meget vidtgående forsøgsansvar uden krav om påbegyndelse af gerningsindholdet.'
+            }
+          },
+          {
+            label: 'Straffelovens § 23 — Medvirken',
+            aliases: ['straffelovens § 23', 'strl § 23', '§ 23'],
+            valid: true,
+            rarity: 34.0,
+            lovgrundlag: {
+              hjemmel: 'Straffeloven § 23, stk. 1',
+              ordlyd: '»Den for en lovovertrædelse givne straffebestemmelse omfatter alle, der ved tilskyndelse, råd eller dåd har medvirket til gerningen.«',
+              praksis: 'Omfatter enhver psykisk eller fysisk bistand til en strafbar handling.'
+            }
+          },
+          {
+            label: 'Straffelovens § 24 — Tilbagetræden fra medvirken',
+            aliases: ['straffelovens § 24', 'strl § 24', '§ 24'],
+            valid: true,
+            rarity: 4.1,
+            lovgrundlag: {
+              hjemmel: 'Straffeloven § 24',
+              ordlyd: '»Den medvirkende straffes ikke, hvis han under de i § 22 angivne betingelser hindrer fuldbyrdelsen eller foretager handlinger, som ville have hindret fuldbyrdelsen, hvis denne ikke uden hans viden var hindret eller mislykket på anden måde.«',
+              praksis: 'Særregel om straffri tilbagetræden for en medvirkende.'
+            }
+          }
+        ]
+      },
+      {
+        id: 'q_strl_berigelse',
+        track: 'strafferet',
+        domain: 'STRAFFERET · FORMUEFORBRYDELSER',
+        title: 'Nævn en berigelsesforbrydelse i Straffelovens kapitel 28 (§§ 276–284)',
+        formatHint: 'Format: Straffelovens § [nr.]',
+        aiCriteria: 'Skal være en gældende bestemmelse i Straffelovens kapitel 28 (§§ 276–284).',
+        candidates: [
+          {
+            label: 'Straffelovens § 276 — Tyveri',
+            aliases: ['straffelovens § 276', 'strl § 276', '§ 276', 'tyveri'],
+            valid: true,
+            rarity: 44.0,
+            lovgrundlag: {
+              hjemmel: 'Straffeloven § 276',
+              ordlyd: '»For tyveri straffes den, som uden besidderens samtykke borttager en fremmed rørlig ting for at skaffe sig eller andre uberettiget vinding ved dens tilegnelse.«',
+              praksis: 'Grundbestemmelsen om berigelsesforbrydelser.'
+            }
+          },
+          {
+            label: 'Straffelovens § 280 — Mandatsvig',
+            aliases: ['straffelovens § 280', 'strl § 280', '§ 280', 'mandatsvig'],
+            valid: true,
+            rarity: 12.5,
+            lovgrundlag: {
+              hjemmel: 'Straffeloven § 280',
+              ordlyd: '»For mandatsvig straffes den, som for derigennem at skaffe sig eller andre uberettiget vinding påfører en anden formuetab ved misbrug af en for ham skabt adgang til at handle med retsvirkning for denne...«',
+              praksis: 'Centrale erhvervsstrafferetlige bestemmelser om misbrug af fuldmagts- eller forvaltningsstilling.'
+            }
+          },
+          {
+            label: 'Straffelovens § 282 — Åger',
+            aliases: ['straffelovens § 282', 'strl § 282', '§ 282', 'åger'],
+            valid: true,
+            rarity: 3.6,
+            lovgrundlag: {
+              hjemmel: 'Straffeloven § 282',
+              ordlyd: '»For åger straffes den, som udnytter en andens betydelige økonomiske eller personlige vanskeligheder, manglende indsigt, letsind eller et bestående afhængighedsforhold til i et aftaleforhold at opnå eller betinge en ydelse, der står i væsentligt misforhold til modydelsen...«',
+              praksis: 'Sjældnere anvendt berigelsesforbrydelse parallel med Aftalelovens § 31.'
+            }
+          }
+        ]
+      },
+      {
+        id: 'q_strl_foraeldelse',
+        track: 'strafferet',
+        domain: 'STRAFFERET · OPHØR AF STRAFANSVAR',
+        title: 'Nævn en paragraf i Straffelovens kapitel 11 om forældelse af strafansvar (§§ 92–97 b)',
+        formatHint: 'Format: Straffelovens § [nr.]',
+        aiCriteria: 'Skal være en gældende paragraf i Straffelovens kapitel 11 (§§ 92–97 b).',
+        candidates: [
+          {
+            label: 'Straffelovens § 93 — Forældelsesfristerne (2, 5, 10 og 15 år)',
+            aliases: ['straffelovens § 93', 'strl § 93', '§ 93'],
+            valid: true,
+            rarity: 22.0,
+            lovgrundlag: {
+              hjemmel: 'Straffeloven § 93, stk. 1',
+              ordlyd: '»Forældelsesfristen er 1) 2 år, når der ikke er hjemlet højere straf end fængsel i 1 år for overtrædelsen, 2) 5 år, når der ikke er hjemlet højere straf end fængsel i 4 år...«',
+              praksis: 'Hovedreglen for strafferetlig forældelse ud fra strafferammen.'
+            }
+          },
+          {
+            label: 'Straffelovens § 93 b — Uforældelighed ved alvorlige forbrydelser',
+            aliases: ['straffelovens § 93 b', 'strl § 93 b', '§ 93 b', '§ 93b'],
+            valid: true,
+            rarity: 5.4,
+            lovgrundlag: {
+              hjemmel: 'Straffeloven § 93 b',
+              ordlyd: '»Når en lovovertrædelse er omfattet af en af Danmark tiltrådt mellemfolkelig overenskomst, ifølge hvilken strafansvaret er uforældeligt, indtræder forældelse ikke.«',
+              praksis: 'Gælder bl.a. krigsforbrydelser, folkedrab og tortur.'
+            }
+          }
+        ]
+      },
+      {
+        id: 'q_rpl_straffeproces',
+        track: 'strafferet',
+        domain: 'STRAFFEPROCES',
+        title: 'Nævn en bestemmelse i Retsplejeloven om varetægtsfængsling eller anholdelse (kapitel 69–70)',
+        formatHint: 'Format: Retsplejelovens § [nr.]',
+        aiCriteria: 'Skal være en gældende bestemmelse i Retsplejelovens kapitel 69 (§§ 755–761) eller kapitel 70 (§§ 762–779).',
+        candidates: [
+          {
+            label: 'Retsplejelovens § 762 — Betingelser for varetægtsfængsling',
+            aliases: ['retsplejelovens § 762', 'rpl § 762', '§ 762'],
+            valid: true,
+            rarity: 35.0,
+            lovgrundlag: {
+              hjemmel: 'Retsplejeloven § 762, stk. 1–2',
+              ordlyd: '»En sigtet kan varetægtsfængsles, når der er begrundet mistanke om, at han har begået en lovovertrædelse, som er undergivet offentlig påtale, såfremt lovovertrædelsen efter loven kan medføre fængsel i 1 år og 6 måneder eller derover, og 1) der efter det om sigtedes forhold oplyste er bestemte grunde til at antage, at han vil unddrage sig forfølgningen eller fuldbyrdelsen...«',
+              praksis: 'Kernebestemmelsen for varetægtsfængsling, herunder stk. 2 om retshåndhævelsesarrest.'
+            }
+          },
+          {
+            label: 'Retsplejelovens § 760 — 24-timers fristen og opretholdelse af anholdelse',
+            aliases: ['retsplejelovens § 760', 'rpl § 760', '§ 760'],
+            valid: true,
+            rarity: 8.8,
+            lovgrundlag: {
+              hjemmel: 'Retsplejeloven § 760, stk. 2 og 4',
+              ordlyd: '»Enhver, der anholdes, og som ikke forinden løslades, skal inden 24 timer efter anholdelsen stilles for en dommer...«',
+              praksis: 'Udmønter Grundlovens § 71, stk. 3, samt reglerne om 3×24 timers opretholdt anholdelse.'
+            }
+          }
+        ]
+      },
+      {
+        id: 'q_strl_utilregnelighed',
+        track: 'strafferet',
+        domain: 'STRAFFERET · TILREGNELIGHED',
+        title: 'Nævn en paragraf i Straffelovens kapitel 3 om tilregnelighed og straffrihed (§§ 13–19)',
+        formatHint: 'Format: Straffelovens § [nr.]',
+        aiCriteria: 'Skal være en gældende paragraf i Straffelovens kapitel 3 (§§ 13–19).',
+        candidates: [
+          {
+            label: 'Straffelovens § 13 — Nødværge',
+            aliases: ['straffelovens § 13', 'strl § 13', '§ 13', 'nødværge'],
+            valid: true,
+            rarity: 39.0,
+            lovgrundlag: {
+              hjemmel: 'Straffeloven § 13, stk. 1',
+              ordlyd: '»Handlinger foretagne i nødværge er straffri, for så vidt de har været nødvendige for at modstå eller afværge et påbegyndt eller overhængende uretmæssigt angreb og ikke åbenbart går ud over, hvad der under hensyn til angrebets farlighed, angriberens person og det angrebne retsgodes betydning er forsvarligt.«',
+              praksis: 'Den klassiske objektive straffrihedsgrund.'
+            }
+          },
+          {
+            label: 'Straffelovens § 16 — Utilregnelighed på grund af sindssygdom',
+            aliases: ['straffelovens § 16', 'strl § 16', '§ 16'],
+            valid: true,
+            rarity: 26.0,
+            lovgrundlag: {
+              hjemmel: 'Straffeloven § 16, stk. 1',
+              ordlyd: '»Personer, der på gerningstidspunktet var utilregnelige på grund af sindssygdom eller tilstande, der må ligestilles Hermed, straffes ikke.«',
+              praksis: 'Subjektiv straffrihedsgrund, der i stedet kan udløse særforanstaltninger efter § 68.'
+            }
+          },
+          {
+            label: 'Straffelovens § 14 — Nødret',
+            aliases: ['straffelovens § 14', 'strl § 14', '§ 14', 'nødret'],
+            valid: true,
+            rarity: 14.2,
+            lovgrundlag: {
+              hjemmel: 'Straffeloven § 14',
+              ordlyd: '»En handling, der ellers ville være strafbar, straffes ikke, når den var nødvendig til afværgelse af truende skade på person eller gods, og lovovertrædelsen måtte anses for at være af forholdsvis underordnet betydning.«',
+              praksis: 'Kræver kvalificeret interesseovervægt i modsætning til nødværge.'
+            }
+          }
+        ]
+      },
+      {
+        id: 'q_fvl_garanti',
+        track: 'forvaltningsret',
+        domain: 'FORVALTNINGSRET',
+        title: 'Nævn en lovfæstet garantiforskrift i Forvaltningsloven (FVL)',
+        formatHint: 'Format: Forvaltningslovens § [nr.]',
+        aiCriteria: 'Skal være en gældende sagsbehandlingsregel i Forvaltningsloven (lbkg. nr. 433 af 22. april 2014) med karakter af garantiforskrift (f.eks. §§ 3, 7, 8, 9, 19, 22, 24 eller 25).',
+        candidates: [
+          {
+            label: 'Forvaltningslovens § 19 — Partshøring',
+            aliases: ['forvaltningslovens § 19', 'fvl § 19', 'forvaltningsloven § 19', '§ 19'],
+            valid: true,
+            rarity: 43.0,
+            lovgrundlag: {
+              hjemmel: 'Forvaltningsloven (lbkg. nr. 433 af 22. april 2014) § 19, stk. 1',
+              ordlyd: '»Kan en part ikke antages at være bekendt med, at myndigheden er i besiddelse af bestemte oplysninger om en sags faktiske grundlag eller eksterne faglige vurderinger, må der ikke træffes afgørelse, før myndigheden har gjort parten bekendt med oplysningerne...«',
+              praksis: 'Den centrale garantiforskrift i forvaltningsretten; tilsidesættelse medfører som udgangspunkt ugyldighed.'
+            }
+          },
+          {
+            label: 'Forvaltningslovens § 3 — Speciel inhabilitet',
+            aliases: ['forvaltningslovens § 3', 'fvl § 3', 'forvaltningsloven § 3', '§ 3'],
+            valid: true,
+            rarity: 21.0,
+            lovgrundlag: {
+              hjemmel: 'Forvaltningsloven § 3, stk. 1',
+              ordlyd: '»Den, der virker inden for den offentlige forvaltning, er inhabil i forhold til en bestemt sag, hvis 1) vedkommende selv har en særlig personlig eller økonomisk interesse i sagens udfald...«',
+              praksis: 'Garantiforskrift, der sikrer tilliden til forvaltningens upartiskhed.'
+            }
+          },
+          {
+            label: 'Forvaltningslovens § 8 — Partsrepræsentation',
+            aliases: ['forvaltningslovens § 8', 'fvl § 8', 'forvaltningsloven § 8', '§ 8'],
+            valid: true,
+            rarity: 11.5,
+            lovgrundlag: {
+              hjemmel: 'Forvaltningsloven § 8, stk. 1',
+              ordlyd: '»Den, der er part i en sag, kan på ethvert tidspunkt af sagens behandling lade sig repræsentere eller bistå af andre.«',
+              praksis: 'Garantiforskrift om partens adgang til bisidder eller partsrepræsentant.'
+            }
+          }
+        ]
+      },
+      {
+        id: 'q_forv_grundsaetninger',
+        track: 'forvaltningsret',
+        domain: 'ALMINDELIG FORVALTNINGSRET',
+        title: 'Nævn en uskreven forvaltningsretlig retsgrundsætning (f.eks. om skønsudøvelse eller sagsoplysning)',
+        formatHint: 'Format: [Navn på grundsætning]',
+        aiCriteria: 'Skal være en anerkendt uskreven dansk forvaltningsretlig retsgrundsætning (f.eks. officialprincippet, magtfordrejningslæren, skøn under regel, proportionalitetsgrundsætningen, lighedsgrundsætningen eller saglighedskravet).',
+        candidates: [
+          {
+            label: 'Officialprincippet (undersøgelsesprincippet)',
+            aliases: ['officialprincippet', 'undersøgelsesprincippet', 'officialmaksimen'],
+            valid: true,
+            rarity: 38.0,
+            lovgrundlag: {
+              hjemmel: 'Uskreven forvaltningsretlig garantiforskrift (suppleret af FVL § 19)',
+              ordlyd: '»Det påhviler den offentlige myndighed selv at tilvejebringe et tilstrækkeligt og fyldestgørende oplysningsgrundlag, før der træffes afgørelse.«',
+              praksis: 'Gælder på tværs af hele den offentlige forvaltning.'
+            }
+          },
+          {
+            label: 'Forbuddet mod skøn under regel (pligtmæssigt skøn)',
+            aliases: ['skøn under regel', 'forbuddet mod skøn under regel', 'pligtmæssigt skøn'],
+            valid: true,
+            rarity: 16.0,
+            lovgrundlag: {
+              hjemmel: 'Uskreven forvaltningsretlig retsgrundsætning om hjemmels- og skønsudøvelse',
+              ordlyd: '»Når lovgivningen overlader forvaltningen et skøn, må myndigheden ikke afskære dette ved at opstille ufravigelige interne regler uden konkret vurdering.«',
+              praksis: 'Medfører hjemmelsmangel og som hovedregel ugyldighed, jf. bl.a. U 1984.420 H.'
+            }
+          },
+          {
+            label: 'Magtfordrejningslæren (det specielle saglighedskrav)',
+            aliases: ['magtfordrejning', 'magtfordrejningslæren', 'saglighedskravet'],
+            valid: true,
+            rarity: 13.5,
+            lovgrundlag: {
+              hjemmel: 'Uskreven forvaltningsretlig retsgrundsætning',
+              ordlyd: '»Forvaltningen må ved skønsudøvelse kun varetage saglige hensyn, der ligger inden for lovens formål.«',
+              praksis: 'Varetagelse af usaglige (f.eks. rent fiskale eller personlige) hensyn fører til ugyldighed.'
+            }
+          }
+        ]
+      },
+      {
+        id: 'q_ofl_aktindsigt',
+        track: 'forvaltningsret',
+        domain: 'OFFENTLIGHEDSRET',
+        title: 'Nævn en paragraf i Offentlighedsloven (OFL) om aktindsigt eller undtagelser herfra',
+        formatHint: 'Format: Offentlighedslovens § [nr.]',
+        aiCriteria: 'Skal være en gældende paragraf i Offentlighedsloven (lov nr. 606 af 12. juni 2013).',
+        candidates: [
+          {
+            label: 'Offentlighedslovens § 7 — Hovedreglen om retten til aktindsigt',
+            aliases: ['offentlighedslovens § 7', 'ofl § 7', '§ 7'],
+            valid: true,
+            rarity: 32.0,
+            lovgrundlag: {
+              hjemmel: 'Offentlighedsloven (lov nr. 606 af 12. juni 2013) § 7, stk. 1',
+              ordlyd: '»Enhver kan forlange at blive gjort bekendt med dokumenter, der er indgået til eller oprettet af en myndighed m.v. som led i administrativ sagsbehandling i forbindelse med dens virksomhed.«',
+              praksis: 'Hovedreglen om offentlighed i forvaltningen.'
+            }
+          },
+          {
+            label: 'Offentlighedslovens § 23 — Undtagelse af interne arbejdsdokumenter',
+            aliases: ['offentlighedslovens § 23', 'ofl § 23', '§ 23'],
+            valid: true,
+            rarity: 14.0,
+            lovgrundlag: {
+              hjemmel: 'Offentlighedsloven § 23, stk. 1',
+              ordlyd: '»Retten til aktindsigt omfatter ikke interne dokumenter.«',
+              praksis: 'Skal sammenholdes med ekstraheringspligten i §§ 28–29.'
+            }
+          },
+          {
+            label: 'Offentlighedslovens § 14 — Meroffentlighedsprincippet',
+            aliases: ['offentlighedslovens § 14', 'ofl § 14', '§ 14', 'meroffentlighed'],
+            valid: true,
+            rarity: 9.8,
+            lovgrundlag: {
+              hjemmel: 'Offentlighedsloven § 14, stk. 1',
+              ordlyd: '»Det skal i forbindelse med behandlingen af en anmodning om aktindsigt overvejes, om der kan gives aktindsigt i dokumenter og oplysninger i videre omfang, end hvad der følger af §§ 23-35.«',
+              praksis: 'Pligt til konkret afvejning af meroffentlighed, medmindre tavshedspligt er til hinder.'
+            }
+          }
+        ]
+      },
+      {
+        id: 'q_kommunal_tilsyn',
+        track: 'forvaltningsret',
+        domain: 'KOMMUNALRET',
+        title: 'Nævn en paragraf i Kommunestyrelsesloven (f.eks. om kommunalbestyrelsen eller Ankestyrelsens tilsyn)',
+        formatHint: 'Format: Kommunestyrelseslovens § [nr.]',
+        aiCriteria: 'Skal være en gældende bestemmelse i Lov om kommunernes styrelse (lbkg. nr. 69 af 23. januar 2024).',
+        candidates: [
+          {
+            label: 'Kommunestyrelseslovens § 2 — Kommunalbestyrelsens øverste myndighed',
+            aliases: ['kommunestyrelseslovens § 2', 'ksl § 2', '§ 2'],
+            valid: true,
+            rarity: 18.0,
+            lovgrundlag: {
+              hjemmel: 'Lov om kommunernes styrelse § 2, stk. 1',
+              ordlyd: '»Kommunernes anliggender styres af kommunalbestyrelser.«',
+              praksis: 'Grundprincippet om enhedskommunen og kommunalbestyrelsens kompetence.'
+            }
+          },
+          {
+            label: 'Kommunestyrelseslovens § 48 — Ankestyrelsens legalitetstilsyn',
+            aliases: ['kommunestyrelseslovens § 48', 'ksl § 48', '§ 48'],
+            valid: true,
+            rarity: 6.2,
+            lovgrundlag: {
+              hjemmel: 'Lov om kommunernes styrelse § 48, stk. 1',
+              ordlyd: '»Ankestyrelsen fører tilsyn med, at kommunerne og kommunale fællesskaber overholder den lovgivning, der særligt gælder for offentlige myndigheder.«',
+              praksis: 'Tilsynet er et rent retligt (legalitets-)tilsyn og ikke et hensigtsmæssighedstilsyn.'
+            }
+          }
+        ]
+      },
+      {
+        id: 'q_aftl_ugyldighed',
+        track: 'formueret',
+        domain: 'AFTALERET',
+        title: 'Nævn en ugyldighedsgrund i Aftalelovens kapitel 3 (§§ 28–38)',
+        formatHint: 'Format: Aftalelovens § [nr.]',
+        aiCriteria: 'Skal være en gældende bestemmelse i Aftalelovens kapitel 3 (§§ 28–38).',
+        candidates: [
+          {
+            label: 'Aftalelovens § 36 — Den formueretlige generalklausul',
+            aliases: ['aftalelovens § 36', 'aftl § 36', '§ 36'],
+            valid: true,
+            rarity: 44.0,
+            lovgrundlag: {
+              hjemmel: 'Aftaleloven (lbkg. nr. 193 af 2. marts 2016) § 36, stk. 1',
+              ordlyd: '»En aftale kan ændres eller tilsidesættes helt eller delvis, hvis det vil være urimeligt eller i strid med redelig handlemåde at gøre den gældende.«',
+              praksis: 'Den vigtigste ugyldigheds- og lempelsesregel i dansk formueret.'
+            }
+          },
+          {
+            label: 'Aftalelovens § 33 — Strid mod almindelig hæderlighed',
+            aliases: ['aftalelovens § 33', 'aftl § 33', '§ 33'],
+            valid: true,
+            rarity: 24.0,
+            lovgrundlag: {
+              hjemmel: 'Aftaleloven § 33',
+              ordlyd: '»Selv om en viljeserklæring ellers måtte anses for gyldig, kan den, til hvem erklæringen er afgivet, dog ikke påberåbe sig den, når det på grund af omstændigheder, som forelå, da erklæringen kom til hans kundskab, og hvorom han må antages at have været vidende, ville stride imod almindelig hæderlighed at gøre den gældende.«',
+              praksis: 'Den lille generalklausul om svagere ugyldighedsgrunde ved modtagerens onde tro.'
+            }
+          },
+          {
+            label: 'Aftalelovens § 32, stk. 1 — Forvanskning ved fejlskrift (erklæringsvildfarelse)',
+            aliases: ['aftalelovens § 32', 'aftl § 32', '§ 32'],
+            valid: true,
+            rarity: 13.0,
+            lovgrundlag: {
+              hjemmel: 'Aftaleloven § 32, stk. 1',
+              ordlyd: '»Den, der har afgivet en viljeserklæring, som ved fejlskrift eller anden fejltagelse fra hans side har fået et andet indhold end tilsigtet, er ikke bundet ved erklæringens indhold, hvis den, til hvem erklæringen er afgivet, indså eller burde indse, at der forelå en fejltagelse.«',
+              praksis: 'Regulerer prisfejl og tastefejl ved aftaleindgåelse.'
+            }
+          }
+        ]
+      },
+      {
+        id: 'q_kbl_mangler',
+        track: 'formueret',
+        domain: 'KØBERET',
+        title: 'Nævn en paragraf i Købeloven om købers mangelsbeføjelser (f.eks. §§ 42, 43 eller 78)',
+        formatHint: 'Format: Købelovens § [nr.]',
+        aiCriteria: 'Skal være en gældende bestemmelse i Købeloven (lbkg. nr. 1853 af 24. september 2021) om mangler ved salgsgenstanden.',
+        candidates: [
+          {
+            label: 'Købelovens § 42 — Mangler i handelskøb og civilkøb (species)',
+            aliases: ['købelovens § 42', 'kbl § 42', '§ 42'],
+            valid: true,
+            rarity: 33.0,
+            lovgrundlag: {
+              hjemmel: 'Købeloven § 42, stk. 1 og 2',
+              ordlyd: '»Angår købet en bestemt genstand, og lider denne af en mangel, kan køberen hæve købet eller kræve et forholdsmæssigt afslag i købesummen...«',
+              praksis: 'Hjemler ophævelse ved væsentlig mangel, forholdsmæssigt afslag samt erstatning ved culpa/garanti.'
+            }
+          },
+          {
+            label: 'Købelovens § 78 — Forbrugerens mangelsbeføjelser',
+            aliases: ['købelovens § 78', 'kbl § 78', '§ 78'],
+            valid: true,
+            rarity: 27.0,
+            lovgrundlag: {
+              hjemmel: 'Købeloven § 78, stk. 1',
+              ordlyd: '»Lider salgsgenstanden af en mangel, har køberen valget mellem 1) afhjælpning af manglen, 2) levering af en anden genstand... 3) et passende afslag i købesummen eller 4) ophævelse af købet, hvis manglen ikke er uvæsentlig.«',
+              praksis: 'Præceptiv forbrugerbeskyttelsesregel i Købelovens forbrugerkøbsafsnit.'
+            }
+          }
+        ]
+      },
+      {
+        id: 'q_eal_erstatning',
+        track: 'formueret',
+        domain: 'ERSTATNINGSRET',
+        title: 'Nævn en paragraf i Erstatningsansvarsloven (EAL) om personskade, lempelse eller regres',
+        formatHint: 'Format: Erstatningsansvarslovens § [nr.]',
+        aiCriteria: 'Skal være en gældende bestemmelse i Erstatningsansvarsloven (lbkg. nr. 1070 af 24. august 2018).',
+        candidates: [
+          {
+            label: 'Erstatningsansvarslovens § 24 — Den almindelige lempelsesregel',
+            aliases: ['erstatningsansvarslovens § 24', 'eal § 24', '§ 24'],
+            valid: true,
+            rarity: 23.0,
+            lovgrundlag: {
+              hjemmel: 'Erstatningsansvarsloven § 24, stk. 1',
+              ordlyd: '»Erstatningsansvar kan nedsættes eller bortfalde, når ansvaret vil virke urimeligt tyngende for den erstatningsansvarlige, eller når ganske særlige omstændigheder i øvrigt gør det rimeligt.«',
+              praksis: 'Central sikkerhedsventil mod ruinerende erstatningsbyrder.'
+            }
+          },
+          {
+            label: 'Erstatningsansvarslovens § 26 — Godtgørelse for tort og krænkelse',
+            aliases: ['erstatningsansvarslovens § 26', 'eal § 26', '§ 26'],
+            valid: true,
+            rarity: 25.0,
+            lovgrundlag: {
+              hjemmel: 'Erstatningsansvarsloven § 26, stk. 1',
+              ordlyd: '»Den, der er ansvarlig for en retsstridig krænkelse af en andens frihed, fred, ære eller person, skal betale den forurettede godtgørelse for tort.«',
+              praksis: 'Hjemler ikke-økonomisk godtgørelse ved ærekrænkelser, fredskrænkelser og sædelighedsforbrydelser.'
+            }
+          },
+          {
+            label: 'Erstatningsansvarslovens § 19 — Ansvarsbortfald ved tingsforsikring',
+            aliases: ['erstatningsansvarslovens § 19', 'eal § 19', '§ 19'],
+            valid: true,
+            rarity: 14.5,
+            lovgrundlag: {
+              hjemmel: 'Erstatningsansvarsloven § 19, stk. 1',
+              ordlyd: '»I det omfang en skade er dækket af en tingsforsikring eller en driftstabsforsikring, er der ikke erstatningsansvar.«',
+              praksis: 'Kanaliserer tabet over på tingsforsikringen, medmindre skaden er forvoldt forsætligt eller groft uagtsomt.'
+            }
+          }
+        ]
+      },
+      {
+        id: 'q_foraeldelsesloven',
+        track: 'formueret',
+        domain: 'OBLIGATIONSRET · FORÆLDELSE',
+        title: 'Nævn en paragraf i Forældelsesloven om frister, suspension eller afbrydelse',
+        formatHint: 'Format: Forældelseslovens § [nr.]',
+        aiCriteria: 'Skal være en gældende bestemmelse i Forældelsesloven (lbkg. nr. 1238 af 9. november 2015).',
+        candidates: [
+          {
+            label: 'Forældelseslovens § 3 — Den almindelige 3-årige forældelsesfrist & suspension',
+            aliases: ['forældelseslovens § 3', 'forældelsesloven § 3', '§ 3'],
+            valid: true,
+            rarity: 35.0,
+            lovgrundlag: {
+              hjemmel: 'Forældelsesloven § 3, stk. 1 og 2',
+              ordlyd: '»Forældelsesfristen er 3 år, medmindre andet følger af andre bestemmelser. Stk. 2. Var fordringshaveren ubekendt med fordringen eller skyldneren, regnes forældelsesfristen i stk. 1 først fra den dag, da fordringshaveren fik eller burde have fået kendskab hertil.«',
+              praksis: 'Hovedreglen i dansk formueret om 3 års forældelse og suspension ved utilregnelig uvidenhed.'
+            }
+          },
+          {
+            label: 'Forældelseslovens § 16 — Afbrydelse ved retslige skridt',
+            aliases: ['forældelseslovens § 16', '§ 16'],
+            valid: true,
+            rarity: 11.0,
+            lovgrundlag: {
+              hjemmel: 'Forældelsesloven § 16, stk. 1',
+              ordlyd: '»Forældelsen afbrydes, når fordringshaveren foretager retsligt skridt mod skyldneren med henblik på at erhverve dom, betalingspåkrav påtegnet af fogedretten, voldgiftskendelse eller anden bindende afgørelse...«',
+              praksis: 'Simpel rykkerskrivelse afbryder ikke forældelse i dansk ret.'
+            }
+          }
+        ]
+      },
+      {
+        id: 'q_emrk_artikler',
+        track: 'menneskerettigheder',
+        domain: 'MENNESKERETTIGHEDER · EMRK',
+        title: 'Nævn en artikel i Den Europæiske Menneskerettighedskonvention (EMRK)',
+        formatHint: 'Format: EMRK art. [nr.]',
+        aiCriteria: 'Skal være en gældende artikel i Den Europæiske Menneskerettighedskonvention (inkorporeret ved lov nr. 285 af 29. april 1992).',
+        candidates: [
+          {
+            label: 'EMRK art. 6 — Retten til en retfærdig rettergang',
+            aliases: ['emrk art 6', 'emrk artikel 6', 'art 6', 'artikel 6'],
+            valid: true,
+            rarity: 41.0,
+            lovgrundlag: {
+              hjemmel: 'Den Europæiske Menneskerettighedskonvention art. 6, stk. 1',
+              ordlyd: '»Enhver har ret til en retfærdig og offentlig rettergang inden en rimelig frist for en uafhængig og upartisk domstol, der er oprettet ved lov...«',
+              praksis: 'Den hyppigst påberåbte bestemmelse ved EMD og danske domstole.'
+            }
+          },
+          {
+            label: 'EMRK art. 8 — Retten til respekt for privatliv og familieliv',
+            aliases: ['emrk art 8', 'emrk artikel 8', 'art 8', 'artikel 8'],
+            valid: true,
+            rarity: 39.0,
+            lovgrundlag: {
+              hjemmel: 'Den Europæiske Menneskerettighedskonvention art. 8, stk. 1',
+              ordlyd: '»Enhver har ret til respekt for sit privatliv og familieliv, sit hjem og sin korrespondance.«',
+              praksis: 'Central i sager om udvisning, tvangsanbringelse og overvågning.'
+            }
+          },
+          {
+            label: 'EMRK art. 3 — Forbud mod tortur og umenneskelig behandling',
+            aliases: ['emrk art 3', 'emrk artikel 3', 'art 3', 'artikel 3'],
+            valid: true,
+            rarity: 29.0,
+            lovgrundlag: {
+              hjemmel: 'Den Europæiske Menneskerettighedskonvention art. 3',
+              ordlyd: '»Ingen må underkastes tortur og ej heller umenneskelig eller nedværdigende behandling eller straf.«',
+              praksis: 'Absolut og ufravigelig (non-derogable) rettighed, jf. art. 15, stk. 2.'
+            }
+          },
+          {
+            label: 'EMRK art. 15 — Fravigelse af forpligtelser under offentlig faretilstand',
+            aliases: ['emrk art 15', 'emrk artikel 15', 'art 15', 'artikel 15'],
+            valid: true,
+            rarity: 4.5,
+            lovgrundlag: {
+              hjemmel: 'Den Europæiske Menneskerettighedskonvention art. 15, stk. 1–2',
+              ordlyd: '»Under krig eller anden offentlig faretilstand, der truer nationens eksistens, kan enhver høj kontraherende part træffe forholdsregler, der fraviger dens forpligtelser ifølge denne konvention...«',
+              praksis: 'Opregner de kernebestemmelser (art. 2, 3, 4 stk. 1 og 7), som aldrig kan fraviges.'
+            }
+          }
+        ]
+      },
+      {
+        id: 'q_eu_charter',
+        track: 'menneskerettigheder',
+        domain: 'EU-MENNESKERETTIGHEDER',
+        title: 'Nævn en artikel i EU’s Charter om Grundlæggende Rettigheder (EUC)',
+        formatHint: 'Format: Charterets art. [nr.]',
+        aiCriteria: 'Skal være en gældende artikel i Den Europæiske Unions Charter om Grundlæggende Rettigheder (art. 1–54).',
+        candidates: [
+          {
+            label: 'Charterets art. 47 — Adgang til effektive retsmidler og en upartisk domstol',
+            aliases: ['charterets art 47', 'euc art 47', 'art 47', 'artikel 47'],
+            valid: true,
+            rarity: 19.0,
+            lovgrundlag: {
+              hjemmel: 'EU’s Charter om Grundlæggende Rettigheder art. 47',
+              ordlyd: '»Enhver, hvis rettigheder og friheder som sikret af EU-retten er blevet krænket, skal have adgang til effektive retsmidler for en domstol...«',
+              praksis: 'Har direkte horisontal virkning i EU-retten (jf. Egenberger-dommen).'
+            }
+          },
+          {
+            label: 'Charterets art. 51 — Charterets anvendelsesområde (medlemsstaterne ved gennemførelse af EU-ret)',
+            aliases: ['charterets art 51', 'euc art 51', 'art 51', 'artikel 51'],
+            valid: true,
+            rarity: 12.0,
+            lovgrundlag: {
+              hjemmel: 'EU’s Charter om Grundlæggende Rettigheder art. 51, stk. 1',
+              ordlyd: '»Bestemmelserne i dette charter er rettet til Unionens institutioner, organer, kontorer og agenturer under iagttagelse af nærhedsprincippet samt til medlemsstaterne, dog kun når de gennemfører EU-retten.«',
+              praksis: 'Afgørende afgrænsningsbestemmelse, jf. Åkerberg Fransson (C-617/10).'
+            }
+          }
+        ]
+      },
+      {
+        id: 'q_arveloven',
+        track: 'familie_arveret',
+        domain: 'ARVERET',
+        title: 'Nævn en paragraf i Arveloven (f.eks. om legale arveklasser, tvangsarv, uskiftet bo eller testamente)',
+        formatHint: 'Format: Arvelovens § [nr.]',
+        aiCriteria: 'Skal være en gældende bestemmelse i Arveloven (lov nr. 515 af 6. juni 2007).',
+        candidates: [
+          {
+            label: 'Arvelovens § 5 — Tvangsarv (1/4 af den legale arvelod)',
+            aliases: ['arvelovens § 5', 'al § 5', '§ 5', 'tvangsarv'],
+            valid: true,
+            rarity: 36.0,
+            lovgrundlag: {
+              hjemmel: 'Arveloven (lov nr. 515 af 6. juni 2007) § 5, stk. 1',
+              ordlyd: '»En fjerdedel af en livsarvings arvelod er tvangsarv.«',
+              praksis: 'Sammenholdt med § 10 udgør ægtefællens og livsarvingernes tvangsarv tilsammen 25 % af boet.'
+            }
+          },
+          {
+            label: 'Arvelovens § 17 — Retten til at sidde i uskiftet bo',
+            aliases: ['arvelovens § 17', 'al § 17', '§ 17', 'uskiftet bo'],
+            valid: true,
+            rarity: 28.0,
+            lovgrundlag: {
+              hjemmel: 'Arveloven § 17, stk. 1',
+              ordlyd: '»Efterlader en ægtefælle sig fælles livsarvinger, har den længstlevende ægtefælle ret til at overtage ægtefællernes fælleseje til uskiftet bo med dem.«',
+              praksis: 'Særlivsarvinger skal give samtykke efter § 18, og fuldstændigt særeje kan ikke indgå i uskiftet bo.'
+            }
+          },
+          {
+            label: 'Arvelovens § 63 — Vidnetestamente',
+            aliases: ['arvelovens § 63', 'al § 63', '§ 63', 'vidnetestamente'],
+            valid: true,
+            rarity: 14.0,
+            lovgrundlag: {
+              hjemmel: 'Arveloven § 63, stk. 1',
+              ordlyd: '»Et testamente kan oprettes skriftligt og underskrives eller vedkendes under samtidig tilstedeværelse af to vidner, der straks efter testators underskrift skal skrive deres navne på testamentet.«',
+              praksis: 'Alternativ formkravsregel til notartestamentet i § 62.'
+            }
+          }
+        ]
+      },
+      {
+        id: 'q_aegtefaelleloven',
+        track: 'familie_arveret',
+        domain: 'FAMILIERET · ÆGTEFÆLLELOVEN',
+        title: 'Nævn en paragraf i Ægtefælleloven (f.eks. om særejeformer, ægtepagter eller skævdeling)',
+        formatHint: 'Format: Ægtefællelovens § [nr.]',
+        aiCriteria: 'Skal være en gældende bestemmelse i Lov om ægtefællers økonomiske forhold (lov nr. 548 af 30. maj 2017).',
+        candidates: [
+          {
+            label: 'Ægtefællelovens § 12 — Aftaler om særeje (skilsmissesæreje, fuldstændigt særeje og kombinationssæreje)',
+            aliases: ['ægtefællelovens § 12', 'æfl § 12', '§ 12'],
+            valid: true,
+            rarity: 29.0,
+            lovgrundlag: {
+              hjemmel: 'Lov om ægtefællers økonomiske forhold § 12, stk. 1',
+              ordlyd: '»Ægtefæller kan ved ægtepagt aftale, at hver ægtefælle ved deling af formuen ved separation og skilsmisse beholder, hvad denne ejer (skilsmissesæreje)...«',
+              praksis: 'Kræver oprettelse ved skriftlig ægtepagt og tinglysning i Personbogen efter § 20.'
+            }
+          },
+          {
+            label: 'Ægtefællelovens § 33 — Skævdeling ved kortvarige ægteskaber',
+            aliases: ['ægtefællelovens § 33', 'æfl § 33', '§ 33'],
+            valid: true,
+            rarity: 12.5,
+            lovgrundlag: {
+              hjemmel: 'Lov om ægtefællers økonomiske forhold § 33, stk. 1',
+              ordlyd: '»Hvis en ægtefælles delingsformue i det væsentlige hidrører fra før ægteskabets indgåelse eller fra arv eller gave modtaget under ægteskabet, og en ligedeling vil være åbenbart urimelig... kan det bestemmes, at den pågældende formue ikke indgår i ligedelingen.«',
+              praksis: 'Vigtig beskyttelsesregel ved kortvarige ægteskaber uden ægtepagt.'
+            }
+          }
+        ]
+      },
+      {
+        id: 'q_foraeldreansvar',
+        track: 'familie_arveret',
+        domain: 'FAMILIERET · BØRNERET',
+        title: 'Nævn en paragraf i Forældreansvarsloven (f.eks. om barnets bedste, fælles forældremyndighed eller bopæl)',
+        formatHint: 'Format: Forældreansvarslovens § [nr.]',
+        aiCriteria: 'Skal være en gældende bestemmelse i Forældreansvarsloven (lbkg. nr. 1768 af 30. november 2020).',
+        candidates: [
+          {
+            label: 'Forældreansvarslovens § 4 — Princippet om barnets bedste',
+            aliases: ['forældreansvarslovens § 4', 'fal § 4', '§ 4'],
+            valid: true,
+            rarity: 34.0,
+            lovgrundlag: {
+              hjemmel: 'Forældreansvarsloven § 4',
+              ordlyd: '»Afgørelser efter loven skal træffes ud fra, hvad der er bedst for barnet.«',
+              praksis: 'Det overordnede materielle grundprincip i dansk børneret.'
+            }
+          },
+          {
+            label: 'Forældreansvarslovens § 17 — Afgørelse om barnets bopæl',
+            aliases: ['forældreansvarslovens § 17', 'fal § 17', '§ 17'],
+            valid: true,
+            rarity: 15.0,
+            lovgrundlag: {
+              hjemmel: 'Forældreansvarsloven § 17, stk. 1',
+              ordlyd: '»Har forældre fælles forældremyndighed, og er de ikke enige om, hos hvem af dem barnet skal have bopæl, træffer familieretten afgørelse herom.«',
+              praksis: 'Bopælsforælderen kan træffe overordnede beslutninger om dagligdagen efter § 3.'
+            }
+          }
+        ]
+      },
+      {
+        id: 'q_grl_lovgivning',
+        track: 'forfatning_eu',
+        domain: 'STATSFORFATNINGSRET',
+        title: 'Nævn en paragraf i Grundlovens kapitel V om lovgivningsmagten og Folketingets arbejde (§§ 41–58)',
+        formatHint: 'Format: Grundlovens § [nr.]',
+        aiCriteria: 'Skal være en gældende paragraf i Grundlovens kapitel V (§§ 41–58).',
+        candidates: [
+          {
+            label: 'Grundlovens § 42 — Folkeafstemning om vedtagne lovforslag (1/3-mindretal)',
+            aliases: ['grundlovens § 42', 'grl § 42', '§ 42'],
+            valid: true,
+            rarity: 22.0,
+            lovgrundlag: {
+              hjemmel: 'Danmarks Riges Grundlov § 42, stk. 1',
+              ordlyd: '»Når et lovforslag er vedtaget af folketinget, kan en tredjedel af folketingets medlemmer inden for en frist af tre søgnedage fra forslagets endelige vedtagelse over for formanden begære folkeafstemning om lovforslaget.«',
+              praksis: 'Mindretalsbeskyttelse med indbyggede undtagelser i stk. 6 (bl.a. finanslove og skattelove).'
+            }
+          },
+          {
+            label: 'Grundlovens § 57 — Parlamentarisk immunitet',
+            aliases: ['grundlovens § 57', 'grl § 57', '§ 57'],
+            valid: true,
+            rarity: 18.0,
+            lovgrundlag: {
+              hjemmel: 'Danmarks Riges Grundlov § 57',
+              ordlyd: '»Intet medlem af folketinget kan uden dettes samtykke tiltales eller underkastes fængsling af nogen art, medmindre han er grebet på fersk gerning. For sine ytringer i folketinget kan intet af dets medlemmer uden tingets samtykke drages til ansvar uden for samme.«',
+              praksis: 'Beskytter både mod strafforfølgning uden tingets samtykke og giver materiel ytringsfrihed i salen.'
+            }
+          }
+        ]
+      },
+      {
+        id: 'q_eu_traktat',
+        track: 'forfatning_eu',
+        domain: 'EU-RET',
+        title: 'Nævn en central artikel i Traktaten om Den Europæiske Unions Funktionsmåde (TEUF) eller TEU',
+        formatHint: 'Format: TEUF art. [nr.] eller TEU art. [nr.]',
+        aiCriteria: 'Skal være en gældende artikel i TEUF eller TEU.',
+        candidates: [
+          {
+            label: 'TEUF art. 267 — Præjudiciel forelæggelse for EU-Domstolen',
+            aliases: ['teuf art 267', 'teuf artikel 267', 'art 267', 'artikel 267'],
+            valid: true,
+            rarity: 31.0,
+            lovgrundlag: {
+              hjemmel: 'TEUF art. 267',
+              ordlyd: '»Den Europæiske Unions Domstol har kompetence til at afgøre præjudicielle spørgsmål: a) om fortolkningen af traktaterne, b) om gyldigheden og fortolkningen af retsakter udstedt af Unionens institutioner...«',
+              praksis: 'Hjørnestenen i samarbejdet mellem nationale domstole og EU-Domstolen (jf. CILFIT-kriterierne).'
+            }
+          },
+          {
+            label: 'TEUF art. 288 — Unionens retsakter (forordning, direktiv, afgørelse)',
+            aliases: ['teuf art 288', 'teuf artikel 288', 'art 288', 'artikel 288'],
+            valid: true,
+            rarity: 26.0,
+            lovgrundlag: {
+              hjemmel: 'TEUF art. 288',
+              ordlyd: '»En forordning er almengyldig. Den er bindende i alle enkeltheder og gælder umiddelbart i hver medlemsstat. Et direktiv er med hensyn til det tilsigtede mål bindende for enhver medlemsstat...«',
+              praksis: 'Definerer EU’s sekundære retskilder.'
+            }
+          }
+        ]
+      }
+    ];
+
+    /**
+     * UDVIDET LOKALT LOVTIDENDE-OPSLAGSVÆRK (Hurtig lokal validering uden netværkskald)
+     */
+    const LOVTIDENDE_INDEX = [
+      {
+        match: /^(grundlovens?|grl\.?)\s*§?\s*(6[6-9]|7[0-9]|8[0-5])(\s|,|$)/i,
+        build: (m) => {
+          const num = parseInt(m[2], 10);
+          const common = { 71: 35, 72: 33, 73: 41, 77: 42, 78: 31, 79: 30 };
+          return {
+            valid: true,
+            label: `Grundlovens § ${num} (Danmarks Riges Grundlov af 5. juni 1953)`,
+            rarity: common[num] || 9.5,
+            lovgrundlag: {
+              hjemmel: `Danmarks Riges Grundlov (lov nr. 169 af 5. juni 1953) § ${num}`,
+              ordlyd: `Gældende grundlovsbestemmelse i Grundlovens kapitel VII–VIII (§§ 66–85).`,
+              praksis: 'Bekræftet som gyldig grundlovsbestemmelse i Lovtidende.'
+            }
+          };
+        }
+      },
+      {
+        match: /^(straffelovens?|strl\.?)\s*§?\s*(98|99|102|107|111|112|113|114|180|183|183\s*a|184|186|237)(\s|,|$)/i,
+        build: (m) => {
+          const para = m[2].replace(/\s+/g, ' ').trim();
+          const rarityMap = { '237': 45.0, '114': 24.0, '180': 9.2, '98': 5.5, '102': 1.9 };
+          return {
+            valid: true,
+            label: `Straffelovens § ${para} (Livstidsramme)`,
+            rarity: rarityMap[para] || 4.8,
+            lovgrundlag: {
+              hjemmel: `Straffeloven (lbkg. nr. 1145 af 5. november 2024) § ${para}`,
+              ordlyd: `Bestemmelse i Straffeloven med hjemmel til fængsel indtil på livstid.`,
+              praksis: 'Bekræftet i gældende straffelovgivning i Lovtidende.'
+            }
+          };
+        }
+      }
+    ];
+
+    /**
+     * HOVEDAPPLIKATION: JuraRare
+     */
+    const app = {
+      mode: 'daily',
+      activeTrackId: 'daily',
+      todayDateKey: '',
+      dailyEditionNumber: 1,
+      selectedDayIndex: 0,
+      roundQuestions: [],
+      currentRoundIndex: 0,
+      livesLeft: 3,
+      roundSolved: false,
+      guessesInCurrentRound: [],
+      completedRounds: [],
+      totalDepth: 0,
+      totalScore: 0,
+
+      // Admin & Sikkerhed
+      adminUnlocked: false,
+      adminMode: false,
+      xrayEnabled: false,
+      logoClickCount: 0,
+      logoClickTimer: null,
+      customApiKey: '',
+      customProxyUrl: '',
+
+      // Rangliste & Cloud-synkronisering
+      db: null,
+      auth: null,
+      userId: null,
+      appId: 'jurarare-daily',
+      leaderboardEntries: [],
+      unsubscribeLeaderboard: null,
+
+      // Dynamisk crowd-baseret sjældenhedsstatistik
+      crowdStatsByQuestion: {},
+      unsubscribeCrowdStats: null,
+
+      init() {
+        this.computeTodaySchedule();
+        this.updateHeaderDate();
+        this.renderQuizCategoryBar();
+        this.populateAdminDaySelector();
+        this.loadSavedApiKey();
+        this.checkAdminSession();
+        this.bindAdminShortcut();
+        this.loadLocalCrowdStats();
+        this.initLeaderboardCloud();
+        this.selectQuizCategory('daily');
+      },
+
+      // ==================== DATO & DAGLIG ROTATION ====================
+      computeTodaySchedule() {
+        const now = new Date();
+        const yyyy = now.getFullYear();
+        const mm = String(now.getMonth() + 1).padStart(2, '0');
+        const dd = String(now.getDate()).padStart(2, '0');
+        this.todayDateKey = `${yyyy}-${mm}-${dd}`;
+
+        const epochDay = Math.floor(Date.UTC(yyyy, now.getMonth(), now.getDate()) / 86400000);
+        const launchDay = Math.floor(Date.UTC(2026, 0, 1) / 86400000);
+        this.dailyEditionNumber = Math.max(1, epochDay - launchDay + 1);
+        this.selectedDayIndex = this.dailyEditionNumber - 1;
+      },
+
+      updateHeaderDate() {
+        const label = document.getElementById('header-date-label');
+        if (!label) return;
+        const formatted = new Date().toLocaleDateString('da-DK', {
+          weekday: 'long',
+          day: 'numeric',
+          month: 'long'
+        });
+        label.textContent = `${formatted.charAt(0).toUpperCase() + formatted.slice(1)} · #${this.dailyEditionNumber}`;
+      },
+
+      getActiveTrack() {
+        return QUIZ_TRACKS.find(t => t.id === this.activeTrackId) || QUIZ_TRACKS[0];
+      },
+
+      renderQuizCategoryBar() {
+        const bar = document.getElementById('quiz-category-bar');
+        if (!bar) return;
+
+        bar.innerHTML = QUIZ_TRACKS.map(track => {
+          const isSelected = this.mode === 'daily' && this.activeTrackId === track.id;
+          const activeClasses = isSelected
+            ? 'bg-loft-ink text-white border-loft-ink shadow-sm'
+            : 'bg-loft-surface hover:bg-loft-subtle text-loft-ink border-loft-border';
+          return `
+            <button
+              type="button"
+              onclick="app.selectQuizCategory('${track.id}')"
+              class="px-3.5 py-2 rounded-full border text-xs sm:text-sm font-medium transition-all flex items-center gap-2 shrink-0 ${activeClasses}"
+            >
+              <span>${track.icon}</span>
+              <span>${this.escapeHtml(track.name)}</span>
+            </button>
+          `;
+        }).join('');
+      },
+
+      selectQuizCategory(trackId) {
+        this.activeTrackId = trackId || 'daily';
+        this.selectedDayIndex = this.dailyEditionNumber - 1;
+        this.startMode('daily');
+      },
+
+      getDailyQuestions(dayIndex, trackId = 'daily') {
+        const pool = trackId === 'daily'
+          ? [...QUESTIONS_DB]
+          : QUESTIONS_DB.filter(q => q.track === trackId);
+
+        const sourcePool = pool.length ? pool : [...QUESTIONS_DB];
+        let seed = ((dayIndex + 1) * 2654435761) >>> 0;
+        const nextRand = () => {
+          seed = (seed * 1664525 + 1013904223) >>> 0;
+          return seed / 4294967296;
+        };
+
+        const result = [];
+        while (result.length < 7) {
+          const shuffled = [...sourcePool];
+          for (let i = shuffled.length - 1; i > 0; i--) {
+            const j = Math.floor(nextRand() * (i + 1));
+            [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+          }
+          for (const item of shuffled) {
+            if (result.length < 7) result.push(item);
+          }
+        }
+        return result.slice(0, 7);
+      },
+
+      // ==================== START & RUNDE-HÅNDTERING ====================
+      startMode(mode) {
+        this.mode = mode;
+        this.currentRoundIndex = 0;
+        this.totalDepth = 0;
+        this.totalScore = 0;
+        this.completedRounds = [];
+
+        const btnDaily = document.getElementById('btn-mode-daily');
+        const btnFree = document.getElementById('btn-mode-free');
+        if (btnDaily && btnFree) {
+          if (mode === 'daily') {
+            btnDaily.className = 'px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-loft-surface text-loft-ink shadow-sm transition-all';
+            btnFree.className = 'px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium text-loft-muted hover:text-loft-ink transition-all';
+          } else {
+            btnFree.className = 'px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-loft-surface text-loft-ink shadow-sm transition-all';
+            btnDaily.className = 'px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium text-loft-muted hover:text-loft-ink transition-all';
+          }
+        }
+
+        this.renderQuizCategoryBar();
+
+        if (mode === 'daily') {
+          this.roundQuestions = this.getDailyQuestions(this.selectedDayIndex, this.activeTrackId);
+        } else {
+          const shuffled = [...QUESTIONS_DB].sort(() => Math.random() - 0.5);
+          this.roundQuestions = shuffled.slice(0, 7);
+        }
+
+        document.getElementById('summary-card').classList.add('hidden');
+        document.getElementById('game-card').classList.remove('hidden');
+        document.getElementById('status-bar').classList.remove('hidden');
+
+        this.subscribeToLeaderboard();
+        this.loadRound(0);
+      },
+
+      loadRound(index) {
+        this.currentRoundIndex = index;
+        this.livesLeft = 3;
+        this.roundSolved = false;
+        this.guessesInCurrentRound = [];
+
+        const q = this.roundQuestions[index];
+        if (!q) return;
+
+        document.getElementById('question-domain').textContent = q.domain;
+        document.getElementById('question-title').textContent = q.title;
+        document.getElementById('format-hint').textContent = q.formatHint || 'Format: [Lovnavn] § [nr.]';
+
+        const input = document.getElementById('answer-search');
+        const submitBtn = document.getElementById('btn-submit-answer');
+        if (input) {
+          input.value = '';
+          input.disabled = false;
+          input.focus();
+        }
+        if (submitBtn) submitBtn.disabled = false;
+
+        document.getElementById('guess-history').innerHTML = '';
+        document.getElementById('round-actions').classList.add('hidden');
+        document.getElementById('all-answers-drawer').classList.add('hidden');
+        document.getElementById('ai-evaluating-banner').classList.add('hidden');
+
+        this.updateDrillVisualization(0, null, 'idle');
+        this.renderStatusBar();
+        this.renderAdminXray();
+      },
+
+      renderStatusBar() {
+        const pillsEl = document.getElementById('round-pills');
+        const badgeEl = document.getElementById('mode-badge');
+        const livesEl = document.getElementById('lives-container');
+        const scoreEl = document.getElementById('total-score-display');
+
+        if (pillsEl) {
+          pillsEl.innerHTML = this.roundQuestions.map((_, i) => {
+            const done = this.completedRounds[i];
+            let cls = 'w-6 h-6 rounded-full text-xs font-mono flex items-center justify-center border transition-all ';
+            if (i === this.currentRoundIndex) {
+              cls += 'bg-loft-ink text-white border-loft-ink font-semibold';
+            } else if (done && done.solved) {
+              cls += 'bg-loft-forestLight text-loft-forest border-loft-forest/30 font-medium';
+            } else if (done && !done.solved) {
+              cls += 'bg-loft-terracottaLight text-loft-terracotta border-loft-terracotta/30';
+            } else {
+              cls += 'bg-loft-surface text-loft-muted border-loft-border';
+            }
+            return `<span class="${cls}">${i + 1}</span>`;
+          }).join('');
+        }
+
+        if (badgeEl) {
+          const track = this.getActiveTrack();
+          if (this.mode === 'free') {
+            badgeEl.textContent = 'Fri Træning (7 spørgsmål)';
+          } else if (track.id === 'daily') {
+            badgeEl.textContent = `Daglig Udfordring #${this.selectedDayIndex + 1}`;
+          } else {
+            badgeEl.textContent = `${track.icon} ${track.name} · Dag #${this.selectedDayIndex + 1}`;
+          }
+        }
+
+        if (livesEl) {
+          livesEl.innerHTML = [0, 1, 2].map(i =>
+            i < this.livesLeft
+              ? '<span class="text-loft-terracotta">●</span>'
+              : '<span class="text-loft-borderStrong">○</span>'
+          ).join('');
+        }
+
+        if (scoreEl) {
+          const ptsFormatted = this.totalScore.toFixed(1).replace('.', ',');
+          scoreEl.innerHTML = `${Math.round(this.totalDepth)} m <span class="text-xs font-normal text-loft-muted">(${ptsFormatted} pt)</span>`;
+        }
+      },
+
+      // ==================== SVAR-INDGANG & VALIDERINGS-MOTOR ====================
+      async handleFormSubmit(event) {
+        event.preventDefault();
+        if (this.roundSolved || this.livesLeft <= 0) return;
+
+        const input = document.getElementById('answer-search');
+        const submitBtn = document.getElementById('btn-submit-answer');
+        const rawAnswer = (input?.value || '').trim();
+        if (!rawAnswer) return;
+
+        const alreadyGuessed = this.guessesInCurrentRound.some(
+          g => this.normalizeText(g.raw) === this.normalizeText(rawAnswer)
+        );
+        if (alreadyGuessed) {
+          input.value = '';
+          return;
+        }
+
+        const q = this.roundQuestions[this.currentRoundIndex];
+        input.disabled = true;
+        submitBtn.disabled = true;
+
+        let result = this.matchLocalCandidate(q, rawAnswer);
+
+        if (!result) {
+          const banner = document.getElementById('ai-evaluating-banner');
+          if (banner) banner.classList.remove('hidden');
+          result = await this.evaluateWithLovtidende(q, rawAnswer);
+          if (banner) banner.classList.add('hidden');
+        }
+
+        this.processEvaluationResult(q, rawAnswer, result);
+      },
+
+      normalizeText(str) {
+        return String(str || '')
+          .toLowerCase()
+          .replace(/[.,;:()«»"'–—-]/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+      },
+
+      extractParagraphTokens(str) {
+        const matches = String(str || '').match(/§+\s*\d+(?:\s*[a-z])?/gi) || [];
+        return matches.map(m => m.replace(/§+/g, '').replace(/\s+/g, '').toLowerCase());
+      },
+
+      matchLocalCandidate(question, rawInput) {
+        const normInput = this.normalizeText(rawInput);
+        const inputParas = this.extractParagraphTokens(rawInput);
+
+        for (const cand of (question.candidates || [])) {
+          const candParas = this.extractParagraphTokens(`${cand.label} ${(cand.aliases || []).join(' ')}`);
+
+          if (inputParas.length > 0 && candParas.length > 0) {
+            const sharesExactPara = inputParas.some(p => candParas.includes(p));
+            if (!sharesExactPara) continue;
+          }
+
+          for (const alias of (cand.aliases || [])) {
+            const normAlias = this.normalizeText(alias);
+            if (normInput === normAlias || (normInput.length >= 4 && normAlias.includes(normInput) && inputParas.length > 0)) {
+              return {
+                valid: cand.valid,
+                label: cand.label,
+                rarity: cand.rarity,
+                lovgrundlag: cand.lovgrundlag
+              };
+            }
+          }
+        }
+
+        if (question.id === 'q_grl_frihed' || question.id === 'q_strl_livstid') {
+          for (const entry of LOVTIDENDE_INDEX) {
+            const m = rawInput.trim().match(entry.match);
+            if (m) {
+              return entry.build(m);
+            }
+          }
+        }
+
+        return null;
+      },
+
+      async evaluateWithLovtidende(question, userAnswer) {
+        const systemPrompt = `Du er en dansk højesteretsassessor og juridisk dommer i spillet JuraRare.
+Spilleren har besvaret spørgsmålet: "${question.title}" (Retsområde: ${question.domain}).
+Juridisk kriterium: ${question.aiCriteria || 'Skal være en gældende dansk retsregel fra Lovtidende, der opfylder spørgsmålet.'}
+
+VIGTIGT:
+1. Ret ALDRIG spillerens paragrafnummer til en anden paragraf. Vurder præcis den paragraf, lov eller dom, spilleren har skrevet.
+2. Vurder ud fra gældende dansk ret (Lovtidende / Retsinformation), om svaret er juridisk korrekt og opfylder spørgsmålets betingelser.
+3. Estimer "rarity" mellem 0.3 og 55.0 (procentdel af danske jurister/jurastuderende, der ville nævne netop dette svar; lavere tal = mere obskur/sjælden).
+4. Svar UDELUKKENDE med gyldig JSON i dette format:
+{
+  "valid": true,
+  "label": "Kort præcis titel på reglen",
+  "rarity": 12.5,
+  "lovgrundlag": {
+    "hjemmel": "Nøjagtig lov og paragraf",
+    "ordlyd": "Kort gengivelse af retsreglen",
+    "praksis": "Kort juridisk bemærkning eller begrundelse for afvisning"
+  }
+}`;
+
+        const userPrompt = `Spillerens svar: "${userAnswer}"`;
+        const hasCustomDirectKey = this.customApiKey && this.customApiKey.startsWith('AIza');
+        const targetUrl = this.customProxyUrl
+          ? this.customProxyUrl
+          : hasCustomDirectKey
+            ? `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${encodeURIComponent(this.customApiKey)}`
+            : DEFAULT_PROXY_URL;
+
+        const attempts = [
+          {
+            url: targetUrl,
+            body: {
+              contents: [{ parts: [{ text: userPrompt }] }],
+              systemInstruction: { parts: [{ text: systemPrompt }] },
+              tools: [{ googleSearch: {} }],
+              generationConfig: { temperature: 0.1 }
+            }
+          },
+          {
+            url: targetUrl,
+            body: {
+              contents: [{ parts: [{ text: userPrompt }] }],
+              systemInstruction: { parts: [{ text: systemPrompt }] },
+              generationConfig: { temperature: 0.1, responseMimeType: 'application/json' }
+            }
+          },
+          ...(hasCustomDirectKey ? [{
+            url: `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(this.customApiKey)}`,
+            body: {
+              contents: [{ parts: [{ text: userPrompt }] }],
+              systemInstruction: { parts: [{ text: systemPrompt }] },
+              generationConfig: { temperature: 0.1, responseMimeType: 'application/json' }
+            }
+          }] : [])
+        ];
+
+        for (const attempt of attempts) {
+          try {
+            const resp = await fetch(attempt.url, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(attempt.body)
+            });
+            if (!resp.ok) continue;
+
+            const data = await resp.json();
+            const rawText = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('') || '';
+            const jsonMatch = rawText.match(/\{[\s\S]*\}/);
+            if (!jsonMatch) continue;
+
+            const parsed = JSON.parse(jsonMatch[0]);
+            return {
+              valid: Boolean(parsed.valid),
+              label: String(parsed.label || userAnswer),
+              rarity: Math.max(0.3, Math.min(60, Number(parsed.rarity) || 14.0)),
+              lovgrundlag: {
+                hjemmel: String(parsed.lovgrundlag?.hjemmel || userAnswer),
+                ordlyd: String(parsed.lovgrundlag?.ordlyd || 'Vurderet efter gældende dansk ret i Lovtidende.'),
+                praksis: String(parsed.lovgrundlag?.praksis || '')
+              }
+            };
+          } catch (e) {
+            // Fortsæt til næste fallback-trin
+          }
+        }
+
+        return {
+          valid: false,
+          label: userAnswer,
+          rarity: 0,
+          lovgrundlag: {
+            hjemmel: 'Ikke fundet i den lokale reference-database',
+            ordlyd: 'AI-dommerpanelet er ikke forbundet endnu for frie Lovtidende-opslag.',
+            praksis: 'Svaret matchede ikke den indbyggede lovbase. Prøv en anden bestemmelse, eller tilslut en Gemini API-nøgle / proxy i Admin.'
+          }
+        };
+      },
+
+      calculateDepthAndScore(rarityPct) {
+        const r = Math.max(0.3, Math.min(60, Number(rarityPct) || 15));
+        const normalizedRarity = Math.max(0, Math.min(1, 1 - Math.log10(r + 0.8) / Math.log10(60.8)));
+        const depth = Math.round(45 + normalizedRarity * 455);
+        const score = Number((10 + normalizedRarity * 90).toFixed(1));
+        return { depth, score };
+      },
+
+      processEvaluationResult(question, userAnswer, result) {
+        const input = document.getElementById('answer-search');
+        const submitBtn = document.getElementById('btn-submit-answer');
+
+        if (result.valid) {
+          const dynamicStats = this.computeDynamicRarity(question.id, result.rarity, result.label, userAnswer);
+          const effectiveRarity = dynamicStats.rarity;
+          const { depth, score } = this.calculateDepthAndScore(effectiveRarity);
+
+          this.recordCrowdAnswer(question.id, result.label, userAnswer);
+
+          this.roundSolved = true;
+          this.totalDepth += depth;
+          this.totalScore += score;
+
+          const entry = {
+            raw: userAnswer,
+            valid: true,
+            label: result.label,
+            rarity: effectiveRarity,
+            baseRarity: result.rarity,
+            isCrowdAdjusted: dynamicStats.isCrowdAdjusted,
+            sampleSize: dynamicStats.sampleSize + 1,
+            pickCount: dynamicStats.pickCount + 1,
+            depth,
+            score,
+            lovgrundlag: result.lovgrundlag
+          };
+          this.guessesInCurrentRound.unshift(entry);
+          this.completedRounds[this.currentRoundIndex] = {
+            question,
+            solved: true,
+            answerLabel: result.label,
+            rarity: effectiveRarity,
+            depth,
+            score
+          };
+
+          if (input) input.disabled = true;
+          if (submitBtn) submitBtn.disabled = true;
+
+          this.updateDrillVisualization(depth, effectiveRarity, 'valid');
+          this.renderFeedback();
+          this.renderStatusBar();
+          this.showRoundActions();
+        } else {
+          this.livesLeft = Math.max(0, this.livesLeft - 1);
+          this.guessesInCurrentRound.unshift({
+            raw: userAnswer,
+            valid: false,
+            label: result.label || userAnswer,
+            rarity: 0,
+            depth: 0,
+            score: 0,
+            lovgrundlag: result.lovgrundlag
+          });
+
+          this.updateDrillVisualization(0, null, 'invalid');
+          this.renderFeedback();
+          this.renderStatusBar();
+
+          if (this.livesLeft <= 0) {
+            this.completedRounds[this.currentRoundIndex] = {
+              question,
+              solved: false,
+              answerLabel: 'Ingen gyldige svar fundet',
+              rarity: 0,
+              depth: 0,
+              score: 0
+            };
+            if (input) input.disabled = true;
+            if (submitBtn) submitBtn.disabled = true;
+            this.showRoundActions();
+          } else {
+            if (input) {
+              input.disabled = false;
+              input.value = '';
+              input.focus();
+            }
+            if (submitBtn) submitBtn.disabled = false;
+          }
+        }
+      },
+
+      renderFeedback() {
+        const container = document.getElementById('guess-history');
+        if (!container) return;
+
+        container.innerHTML = this.guessesInCurrentRound.map((g) => {
+          if (g.valid) {
+            const rarityWidth = Math.max(4, Math.min(100, 100 - g.rarity));
+            const crowdBadge = g.isCrowdAdjusted
+              ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/80 border border-loft-forest/20 text-[10px] font-mono text-loft-forest ml-1.5" title="Beregnet ud fra ${g.sampleSize} spillerbesvarelser på dette spørgsmål">📊 Live-statistik (${g.pickCount}/${g.sampleSize})</span>`
+              : '';
+            return `
+              <div class="rounded-2xl border border-loft-forest/30 bg-loft-forestLight/45 p-4 sm:p-5 animate-reveal">
+                <div class="flex flex-wrap items-start justify-between gap-2 mb-2.5">
+                  <div>
+                    <div class="flex flex-wrap items-center">
+                      <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-loft-forest uppercase tracking-wide">
+                        ✓ Juridisk korrekt
+                      </span>
+                      ${crowdBadge}
+                    </div>
+                    <h3 class="font-serif text-lg sm:text-xl text-loft-ink leading-snug mt-0.5">${this.escapeHtml(g.label)}</h3>
+                  </div>
+                  <div class="text-right font-mono shrink-0">
+                    <div class="text-base font-bold text-loft-forest">${g.depth} m</div>
+                    <div class="text-xs text-loft-muted">+${g.score.toFixed(1).replace('.', ',')} pt · ${g.rarity.toFixed(1).replace('.', ',')}%</div>
+                  </div>
+                </div>
+
+                <div class="w-full h-1.5 bg-white/80 rounded-full overflow-hidden mb-3.5 border border-loft-forest/15">
+                  <div class="h-full bg-loft-forest rarity-bar-fill rounded-full" style="width: ${rarityWidth}%"></div>
+                </div>
+
+                <div class="space-y-1.5 text-xs text-loft-ink/90 bg-white/85 rounded-xl p-3.5 border border-loft-border">
+                  <div><strong class="text-loft-ink">Hjemmel:</strong> ${this.escapeHtml(g.lovgrundlag?.hjemmel || '')}</div>
+                  <div><strong class="text-loft-ink">Retsregel:</strong> <span class="italic">${this.escapeHtml(g.lovgrundlag?.ordlyd || '')}</span></div>
+                  <div class="text-loft-muted"><strong class="text-loft-ink">Bemærkning:</strong> ${this.escapeHtml(g.lovgrundlag?.praksis || '')}</div>
+                </div>
+              </div>
+            `;
+          } else {
+            return `
+              <div class="rounded-2xl border border-loft-terracotta/30 bg-loft-terracottaLight/55 p-4 animate-reveal">
+                <div class="flex items-start justify-between gap-2 mb-1.5">
+                  <div>
+                    <span class="text-[11px] font-semibold text-loft-terracotta">✕ Afvist svar: "${this.escapeHtml(g.raw)}"</span>
+                    <div class="font-medium text-sm text-loft-ink mt-0.5">${this.escapeHtml(g.label)}</div>
+                  </div>
+                  <span class="font-mono text-xs text-loft-terracotta shrink-0">0 m</span>
+                </div>
+                <p class="text-xs text-loft-muted leading-relaxed mt-1">
+                  ${this.escapeHtml(g.lovgrundlag?.praksis || g.lovgrundlag?.ordlyd || 'Svaret stemmer ikke overens med gældende dansk ret for dette spørgsmål.')}
+                </p>
+              </div>
+            `;
+          }
+        }).join('');
+      },
+
+      updateDrillVisualization(depth, rarityPct, state) {
+        const readout = document.getElementById('drill-depth-readout');
+        const layerBadge = document.getElementById('drill-layer-badge');
+        const lineFill = document.getElementById('drill-line-fill');
+        const head = document.getElementById('drill-head');
+        const headBadge = document.getElementById('drill-head-badge');
+        const footer = document.getElementById('drill-status-footer');
+        const shaft = document.getElementById('strata-shaft');
+
+        const pct = Math.max(0, Math.min(100, (depth / 500) * 100));
+
+        if (readout) readout.textContent = `${depth} m`;
+        if (lineFill) lineFill.style.height = `${pct}%`;
+        if (head) head.style.top = `${Math.max(6, Math.min(94, pct))}%`;
+
+        let chapterName = 'Opslået på forsiden';
+        if (depth >= 400) chapterName = 'Kapitel IV · Obskure guldkorn';
+        else if (depth >= 280) chapterName = 'Kapitel III · Særlovgivning';
+        else if (depth >= 160) chapterName = 'Kapitel II · Karnovs fodnoter';
+        else if (depth > 0) chapterName = 'Kapitel I · Hovedlove';
+
+        if (layerBadge) {
+          layerBadge.textContent = state === 'invalid' ? 'Afvist ved bogbindet' : chapterName;
+        }
+
+        if (headBadge) {
+          if (state === 'valid') {
+            headBadge.className = 'w-6 h-6 rounded-full bg-loft-forest border-2 border-white text-white flex items-center justify-center text-[10px] shadow-md font-serif';
+          } else if (state === 'invalid') {
+            headBadge.className = 'w-6 h-6 rounded-full bg-loft-terracotta border-2 border-white text-white flex items-center justify-center text-[10px] shadow-md font-serif';
+          } else {
+            headBadge.className = 'w-6 h-6 rounded-full bg-white border-2 border-[#7A2E28] text-[#7A2E28] flex items-center justify-center text-[10px] shadow-sm font-serif';
+          }
+        }
+
+        if (state === 'invalid' && shaft) {
+          shaft.classList.remove('animate-bedrock-shake');
+          void shaft.offsetWidth;
+          shaft.classList.add('animate-bedrock-shake');
+        }
+
+        if (footer) {
+          const rightText = state === 'valid' && rarityPct != null
+            ? `Kun ${rarityPct.toFixed(1).replace('.', ',')} % kender denne`
+            : state === 'invalid'
+              ? 'Ingen dybde opnået'
+              : 'Klar til opslag';
+          footer.innerHTML = `<span>Side / Dybde: ${depth} / 500 m</span><span id="drill-percentile-text">${rightText}</span>`;
+        }
+      },
+
+      showRoundActions() {
+        const actions = document.getElementById('round-actions');
+        const nextBtnText = document.getElementById('btn-next-round-text');
+        if (actions) actions.classList.remove('hidden');
+        if (nextBtnText) {
+          const isLast = this.currentRoundIndex >= this.roundQuestions.length - 1;
+          nextBtnText.textContent = isLast ? 'Se samlet resultat' : 'Næste spørgsmål';
+        }
+      },
+
+      toggleAllAnswersDrawer() {
+        const drawer = document.getElementById('all-answers-drawer');
+        if (!drawer) return;
+        const willShow = drawer.classList.contains('hidden');
+        if (!willShow) {
+          drawer.classList.add('hidden');
+          return;
+        }
+
+        const q = this.roundQuestions[this.currentRoundIndex];
+        const validList = document.getElementById('drawer-valid-list');
+        const trapList = document.getElementById('drawer-trap-list');
+
+        const valids = (q.candidates || []).filter(c => c.valid);
+        const traps = (q.candidates || []).filter(c => !c.valid);
+
+        if (validList) {
+          validList.innerHTML = valids.map(c => `
+            <div class="p-3 rounded-xl bg-white border border-loft-border text-xs">
+              <div class="flex justify-between gap-2 font-medium text-loft-ink">
+                <span>${this.escapeHtml(c.label)}</span>
+                <span class="font-mono text-loft-forest shrink-0">${c.rarity.toFixed(1).replace('.', ',')}%</span>
+              </div>
+              <div class="text-loft-muted mt-1">${this.escapeHtml(c.lovgrundlag?.hjemmel || '')}</div>
+            </div>
+          `).join('');
+        }
+
+        if (trapList) {
+          trapList.innerHTML = traps.length
+            ? traps.map(c => `
+                <div class="p-3 rounded-xl bg-white border border-loft-terracotta/25 text-xs">
+                  <div class="font-medium text-loft-terracotta">${this.escapeHtml(c.label)}</div>
+                  <div class="text-loft-muted mt-1">${this.escapeHtml(c.lovgrundlag?.praksis || '')}</div>
+                </div>
+              `).join('')
+            : '<div class="text-xs text-loft-soft italic p-2">Ingen særlige fælder registreret for denne runde.</div>';
+        }
+
+        drawer.classList.remove('hidden');
+      },
+
+      nextRound() {
+        if (this.currentRoundIndex < this.roundQuestions.length - 1) {
+          this.loadRound(this.currentRoundIndex + 1);
+        } else {
+          this.renderSummary();
+        }
+      },
+
+      renderSummary() {
+        document.getElementById('game-card').classList.add('hidden');
+        document.getElementById('status-bar').classList.add('hidden');
+        document.getElementById('summary-card').classList.remove('hidden');
+
+        const solvedRounds = this.completedRounds.filter(r => r && r.solved);
+        const avgRarity = solvedRounds.length
+          ? solvedRounds.reduce((acc, r) => acc + (r.rarity || 0), 0) / solvedRounds.length
+          : 0;
+        const avgDepth = this.roundQuestions.length
+          ? Math.round(this.totalDepth / this.roundQuestions.length)
+          : 0;
+
+        let rankTitle = 'Jurastuderende (1. år)';
+        if (this.totalDepth >= 2400) rankTitle = 'Højesteretspræsident';
+        else if (this.totalDepth >= 1800) rankTitle = 'Højesteretsdommer';
+        else if (this.totalDepth >= 1300) rankTitle = 'Kammeradvokat';
+        else if (this.totalDepth >= 800) rankTitle = 'Advokatfuldmægtig';
+        else if (this.totalDepth >= 350) rankTitle = 'Cand.jur.';
+
+        document.getElementById('sum-total-depth').textContent = `${Math.round(this.totalDepth)} m`;
+        document.getElementById('sum-total-score').textContent = this.totalScore.toFixed(1).replace('.', ',');
+        document.getElementById('sum-avg-rarity').textContent = solvedRounds.length ? `${avgRarity.toFixed(1).replace('.', ',')}%` : '—';
+        document.getElementById('sum-rank').textContent = rankTitle;
+        document.getElementById('sum-avg-depth-label').textContent = `Gns. dybde: ${avgDepth} m`;
+
+        const barsEl = document.getElementById('summary-depth-bars');
+        if (barsEl) {
+          barsEl.innerHTML = this.completedRounds.map((r, idx) => {
+            const pct = Math.min(100, Math.round(((r?.depth || 0) / 500) * 100));
+            return `
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span class="text-loft-ink font-medium truncate pr-2">Runde ${idx + 1} · ${this.escapeHtml(r?.question?.domain || '')}</span>
+                  <span class="font-mono text-loft-muted shrink-0">${r?.depth || 0} m</span>
+                </div>
+                <div class="w-full h-2 bg-white rounded-full overflow-hidden border border-loft-border">
+                  <div class="h-full ${r?.solved ? 'bg-loft-forest' : 'bg-loft-terracotta/50'} rounded-full" style="width: ${pct}%"></div>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+
+        const roundsListEl = document.getElementById('summary-rounds-list');
+        if (roundsListEl) {
+          roundsListEl.innerHTML = this.completedRounds.map((r, idx) => `
+            <div class="p-3.5 rounded-2xl bg-loft-bg border border-loft-border flex items-center justify-between gap-3 text-xs">
+              <div class="min-w-0">
+                <div class="font-medium text-loft-ink truncate">${idx + 1}. ${this.escapeHtml(r?.answerLabel || 'Ikke besvaret')}</div>
+                <div class="text-loft-muted truncate">${this.escapeHtml(r?.question?.title || '')}</div>
+              </div>
+              <div class="font-mono shrink-0 text-right">
+                <div class="font-semibold ${r?.solved ? 'text-loft-forest' : 'text-loft-terracotta'}">${r?.depth || 0} m</div>
+                <div class="text-[11px] text-loft-soft">${r?.solved ? `${r.rarity.toFixed(1).replace('.', ',')}%` : '0 pt'}</div>
+              </div>
+            </div>
+          `).join('');
+        }
+
+        const activeTrack = this.getActiveTrack();
+        const quizLabel = this.mode === 'free'
+          ? 'Fri Træning'
+          : (activeTrack.id === 'daily' ? `JuraRare #${this.selectedDayIndex + 1}` : `JuraRare · ${activeTrack.name}`);
+
+        const sumSubtitle = document.getElementById('summary-subtitle');
+        if (sumSubtitle) {
+          sumSubtitle.textContent = `Her er dit samlede overblik efter 7 spørgsmål i ${quizLabel}.`;
+        }
+
+        const shareLines = [
+          `${activeTrack.icon} ${quizLabel} (${this.todayDateKey})`,
+          `📖 Dybde: ${Math.round(this.totalDepth)} / 3.500 m · ${this.totalScore.toFixed(1).replace('.', ',')} pt`,
+          `🏛️ Titel: ${rankTitle}`,
+          '',
+          ...this.completedRounds.map((r, i) => {
+            const icon = !r?.solved ? '🟥' : r.depth >= 350 ? '💎' : r.depth >= 200 ? '🟩' : '🟨';
+            return `${icon} R${i + 1}: ${r?.depth || 0} m${r?.solved ? ` (${r.rarity.toFixed(1).replace('.', ',')}%)` : ''}`;
+          })
+        ];
+        const sharePre = document.getElementById('share-preview');
+        if (sharePre) sharePre.textContent = shareLines.join('\n');
+
+        const otherTracksEl = document.getElementById('summary-other-tracks');
+        if (otherTracksEl) {
+          otherTracksEl.innerHTML = QUIZ_TRACKS
+            .filter(t => t.id !== this.activeTrackId || this.mode === 'free')
+            .map(t => `
+              <button type="button" onclick="app.selectQuizCategory('${t.id}')" class="p-3 rounded-2xl bg-loft-bg hover:bg-loft-subtle border border-loft-border text-left transition-all flex items-center gap-2.5">
+                <span class="text-lg">${t.icon}</span>
+                <div class="min-w-0">
+                  <div class="text-xs font-semibold text-loft-ink truncate">${this.escapeHtml(t.name)}</div>
+                  <div class="text-[11px] text-loft-muted truncate">${this.escapeHtml(t.shortDesc)}</div>
+                </div>
+              </button>
+            `).join('');
+        }
+
+        const savedName = localStorage.getItem('jurarare_player_name') || '';
+        const nameInput = document.getElementById('leaderboard-name-input');
+        if (nameInput && !nameInput.value && savedName) {
+          nameInput.value = savedName;
+        }
+        this.saveScoreToLeaderboard(savedName || 'Anonym Jurist');
+        this.renderLeaderboardLists();
+      },
+
+      copyShareResult() {
+        const text = document.getElementById('share-preview')?.textContent || '';
+        if (!text) return;
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand('copy');
+          const conf = document.getElementById('copy-confirmation');
+          if (conf) {
+            conf.style.opacity = '1';
+            setTimeout(() => { conf.style.opacity = '0'; }, 2200);
+          }
+        } catch (e) {}
+        document.body.removeChild(textarea);
+      },
+
+      // ==================== RANGLISTE & CLOUD-SYNKRONISERING ====================
+      getOrCreateLocalPlayerId() {
+        let id = localStorage.getItem('jurarare_player_id');
+        if (!id) {
+          id = 'local_' + Math.random().toString(36).slice(2, 11);
+          localStorage.setItem('jurarare_player_id', id);
+        }
+        return id;
+      },
+
+      getLeaderboardBoardKey() {
+        return `${this.todayDateKey}_${this.activeTrackId}`;
+      },
+
+      async initLeaderboardCloud() {
+        try {
+          if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+            const firebaseConfig = JSON.parse(__firebase_config);
+            const fbApp = initializeApp(firebaseConfig);
+            this.auth = getAuth(fbApp);
+            this.db = getFirestore(fbApp);
+            if (typeof __app_id !== 'undefined' && __app_id) {
+              this.appId = __app_id;
+            }
+
+            if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+              await signInWithCustomToken(this.auth, __initial_auth_token);
+            } else {
+              await signInAnonymously(this.auth);
+            }
+
+            this.userId = this.auth.currentUser?.uid || this.getOrCreateLocalPlayerId();
+            const badge = document.getElementById('leaderboard-sync-badge');
+            if (badge) badge.textContent = '● Live rangliste';
+
+            this.subscribeToLeaderboard();
+            this.subscribeToCrowdStats();
+          } else {
+            this.userId = this.getOrCreateLocalPlayerId();
+            this.loadLocalLeaderboard();
+          }
+        } catch (err) {
+          this.userId = this.getOrCreateLocalPlayerId();
+          this.loadLocalLeaderboard();
+        }
+      },
+
+      subscribeToLeaderboard() {
+        const boardKey = this.getLeaderboardBoardKey();
+        if (!this.db || !this.userId) {
+          this.loadLocalLeaderboard();
+          return;
+        }
+        if (typeof this.unsubscribeLeaderboard === 'function') {
+          this.unsubscribeLeaderboard();
+        }
+        const colRef = collection(this.db, 'artifacts', this.appId, 'public', 'data', `leaderboard_${boardKey}`);
+        this.unsubscribeLeaderboard = onSnapshot(
+          colRef,
+          (snapshot) => {
+            const entries = [];
+            snapshot.forEach((docSnap) => {
+              entries.push({ id: docSnap.id, ...docSnap.data() });
+            });
+            entries.sort((a, b) => (b.totalDepth || 0) - (a.totalDepth || 0) || (b.totalScore || 0) - (a.totalScore || 0));
+            this.leaderboardEntries = entries;
+            this.renderLeaderboardLists();
+          },
+          () => {
+            this.loadLocalLeaderboard();
+          }
+        );
+      },
+
+      loadLocalLeaderboard() {
+        try {
+          const boardKey = this.getLeaderboardBoardKey();
+          const raw = localStorage.getItem(`jurarare_lb_${boardKey}`);
+          const parsed = raw ? JSON.parse(raw) : [];
+          parsed.sort((a, b) => (b.totalDepth || 0) - (a.totalDepth || 0) || (b.totalScore || 0) - (a.totalScore || 0));
+          this.leaderboardEntries = parsed;
+          this.renderLeaderboardLists();
+        } catch (e) {
+          this.leaderboardEntries = [];
+        }
+      },
+
+      async submitLeaderboardScore(event) {
+        event.preventDefault();
+        const input = document.getElementById('leaderboard-name-input');
+        const chosenName = (input?.value || '').trim() || 'Anonym Jurist';
+        localStorage.setItem('jurarare_player_name', chosenName);
+        await this.saveScoreToLeaderboard(chosenName);
+      },
+
+      async saveScoreToLeaderboard(playerName) {
+        if (this.mode !== 'daily') return;
+        const boardKey = this.getLeaderboardBoardKey();
+        const pid = this.userId || this.getOrCreateLocalPlayerId();
+        const entry = {
+          id: pid,
+          name: String(playerName || 'Anonym Jurist').slice(0, 28),
+          totalDepth: Math.round(this.totalDepth),
+          totalScore: Number(this.totalScore.toFixed(1)),
+          updatedAt: Date.now()
+        };
+
+        // Gem lokalt som øjeblikkelig backup
+        try {
+          const raw = localStorage.getItem(`jurarare_lb_${boardKey}`);
+          const list = raw ? JSON.parse(raw) : [];
+          const existingIdx = list.findIndex(item => item.id === pid);
+          if (existingIdx >= 0) list[existingIdx] = entry;
+          else list.push(entry);
+          list.sort((a, b) => (b.totalDepth || 0) - (a.totalDepth || 0) || (b.totalScore || 0) - (a.totalScore || 0));
+          localStorage.setItem(`jurarare_lb_${boardKey}`, JSON.stringify(list));
+          this.leaderboardEntries = list;
+        } catch (e) {}
+
+        // Gem i Firestore hvis tilgængelig
+        if (this.db && this.userId) {
+          try {
+            const docRef = doc(this.db, 'artifacts', this.appId, 'public', 'data', `leaderboard_${boardKey}`, pid);
+            await setDoc(docRef, entry, { merge: true });
+          } catch (e) {}
+        }
+
+        this.renderLeaderboardLists();
+      },
+
+      renderLeaderboardLists() {
+        const pid = this.userId || this.getOrCreateLocalPlayerId();
+        const entries = this.leaderboardEntries || [];
+        const myIndex = entries.findIndex(e => e.id === pid);
+        const summaryTextEl = document.getElementById('leaderboard-rank-summary');
+
+        if (summaryTextEl) {
+          if (myIndex >= 0 && entries.length > 1) {
+            const percentile = Math.round(((entries.length - 1 - myIndex) / (entries.length - 1)) * 100);
+            summaryTextEl.textContent = `Du ligger nr. ${myIndex + 1} af ${entries.length} spillere i dag (bedre end ${percentile} % af feltet).`;
+          } else if (myIndex >= 0) {
+            summaryTextEl.textContent = `Du er registreret som nr. 1 på dagens rangliste (${entries.length} spiller).`;
+          } else {
+            summaryTextEl.textContent = 'Gennemfør dagens 7 spørgsmål for at registrere din placering.';
+          }
+        }
+
+        const html = entries.length
+          ? entries.slice(0, 25).map((item, idx) => {
+              const isMe = item.id === pid;
+              const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `${idx + 1}.`;
+              return `
+                <div class="px-3.5 py-2.5 rounded-xl border ${isMe ? 'bg-loft-forestLight/60 border-loft-forest/35' : 'bg-white border-loft-border'} flex items-center justify-between gap-3 text-xs">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="font-mono font-semibold w-6 text-center shrink-0">${medal}</span>
+                    <span class="font-medium text-loft-ink truncate">${this.escapeHtml(item.name || 'Anonym Jurist')}${isMe ? ' (Dig)' : ''}</span>
+                  </div>
+                  <div class="font-mono shrink-0 text-right">
+                    <span class="font-semibold text-loft-forest">${item.totalDepth || 0} m</span>
+                    <span class="text-loft-muted ml-1.5">(${Number(item.totalScore || 0).toFixed(1).replace('.', ',')} pt)</span>
+                  </div>
+                </div>
+              `;
+            }).join('')
+          : '<div class="text-xs text-loft-muted text-center py-4 bg-white rounded-xl border border-loft-border">Ingen registrerede resultater for dette spor endnu i dag — bliv den første!</div>';
+
+        const sumList = document.getElementById('summary-leaderboard-list');
+        const modalList = document.getElementById('modal-leaderboard-body');
+        if (sumList) sumList.innerHTML = html;
+        if (modalList) modalList.innerHTML = html;
+      },
+
+      openLeaderboardModal() {
+        const modal = document.getElementById('leaderboard-modal');
+        const subtitle = document.getElementById('modal-leaderboard-subtitle');
+        const track = this.getActiveTrack();
+        if (subtitle) {
+          subtitle.textContent = `${track.icon} ${track.name} · ${this.todayDateKey}`;
+        }
+        this.renderLeaderboardLists();
+        if (modal) modal.classList.remove('hidden');
+      },
+
+      closeLeaderboardModal() {
+        const modal = document.getElementById('leaderboard-modal');
+        if (modal) modal.classList.add('hidden');
+      },
+
+      toggleRulesModal(show) {
+        const modal = document.getElementById('rules-modal');
+        if (modal) modal.classList.toggle('hidden', !show);
+      },
+
+      // ==================== DYNAMISK CROWD-BASERET SJÆLDENHEDSBEREGNING ====================
+      subscribeToCrowdStats() {
+        if (!this.db || !this.userId) return;
+        if (typeof this.unsubscribeCrowdStats === 'function') {
+          this.unsubscribeCrowdStats();
+        }
+        const statsCol = collection(this.db, 'artifacts', this.appId, 'public', 'data', 'answer_stats');
+        this.unsubscribeCrowdStats = onSnapshot(
+          statsCol,
+          (snapshot) => {
+            const updated = {};
+            snapshot.forEach((docSnap) => {
+              updated[docSnap.id] = docSnap.data();
+            });
+            this.crowdStatsByQuestion = updated;
+          },
+          () => {}
+        );
+      },
+
+      loadLocalCrowdStats() {
+        try {
+          const raw = localStorage.getItem('jurarare_crowd_stats');
+          this.crowdStatsByQuestion = raw ? JSON.parse(raw) : {};
+        } catch (e) {
+          this.crowdStatsByQuestion = {};
+        }
+      },
+
+      saveLocalCrowdStat(questionId, answerKey) {
+        try {
+          if (!this.crowdStatsByQuestion[questionId]) {
+            this.crowdStatsByQuestion[questionId] = { totalValid: 0, counts: {} };
+          }
+          const qStat = this.crowdStatsByQuestion[questionId];
+          qStat.totalValid = (Number(qStat.totalValid) || 0) + 1;
+          if (!qStat.counts) qStat.counts = {};
+          qStat.counts[answerKey] = (Number(qStat.counts[answerKey]) || 0) + 1;
+          localStorage.setItem('jurarare_crowd_stats', JSON.stringify(this.crowdStatsByQuestion));
+        } catch (e) {}
+      },
+
+      buildCanonicalAnswerKey(label, rawInput) {
+        const source = String(label || rawInput || '').split('—')[0].trim().toLowerCase();
+        const cleaned = source
+          .replace(/§+/g, '')
+          .replace(/[^a-z0-9æøå]+/g, '_')
+          .replace(/^_+|_+$/g, '');
+        return cleaned.slice(0, 64) || 'ukendt_svar';
+      },
+
+      computeDynamicRarity(questionId, baseRarity, label, rawInput) {
+        const baseline = Math.max(0.3, Math.min(60, Number(baseRarity) || 15));
+        const qStat = this.crowdStatsByQuestion[questionId];
+        if (!qStat || !qStat.totalValid || qStat.totalValid <= 0) {
+          return {
+            rarity: baseline,
+            isCrowdAdjusted: false,
+            sampleSize: 0,
+            pickCount: 0
+          };
+        }
+
+        const key = this.buildCanonicalAnswerKey(label, rawInput);
+        const total = Number(qStat.totalValid) || 0;
+        const count = Number(qStat.counts?.[key]) || 0;
+
+        const priorWeight = 12;
+        const empiricalPct = ((count + (baseline / 100) * priorWeight) / (total + priorWeight)) * 100;
+        const blendedRarity = Number(Math.max(0.3, Math.min(60, empiricalPct)).toFixed(1));
+
+        return {
+          rarity: blendedRarity,
+          isCrowdAdjusted: total >= 1,
+          sampleSize: total,
+          pickCount: count
+        };
+      },
+
+      async recordCrowdAnswer(questionId, label, rawInput) {
+        const key = this.buildCanonicalAnswerKey(label, rawInput);
+        this.saveLocalCrowdStat(questionId, key);
+
+        if (this.db && this.userId) {
+          try {
+            const docRef = doc(this.db, 'artifacts', this.appId, 'public', 'data', 'answer_stats', questionId);
+            await setDoc(
+              docRef,
+              {
+                totalValid: increment(1),
+                counts: {
+                  [key]: increment(1)
+                },
+                updatedAt: Date.now()
+              },
+              { merge: true }
+            );
+          } catch (err) {}
+        }
+      },
+
+      // ==================== ADMIN-ADGANG, LOGIN & VÆRKTØJER ====================
+      handleLogoClick() {
+        this.logoClickCount += 1;
+        clearTimeout(this.logoClickTimer);
+        if (this.logoClickCount >= 5) {
+          this.logoClickCount = 0;
+          if (this.adminUnlocked) {
+            this.toggleAdminMode();
+          } else {
+            this.openAdminLoginModal();
+          }
+          return;
+        }
+        this.logoClickTimer = setTimeout(() => {
+          this.logoClickCount = 0;
+        }, 1400);
+      },
+
+      bindAdminShortcut() {
+        window.addEventListener('keydown', (e) => {
+          if (e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
+            e.preventDefault();
+            if (this.adminUnlocked) {
+              this.toggleAdminMode();
+            } else {
+              this.openAdminLoginModal();
+            }
+          }
+        });
+      },
+
+      checkAdminSession() {
+        const isUnlocked = sessionStorage.getItem('jurarare_admin_unlocked') === '1';
+        const hasAdminParam = new URLSearchParams(window.location.search).has('admin');
+        if (isUnlocked) {
+          this.unlockAdminSession(false);
+        } else if (hasAdminParam) {
+          this.openAdminLoginModal();
+        }
+      },
+
+      openAdminLoginModal() {
+        const modal = document.getElementById('admin-login-modal');
+        const err = document.getElementById('admin-login-error');
+        const input = document.getElementById('admin-password-input');
+        if (err) err.classList.add('hidden');
+        if (modal) modal.classList.remove('hidden');
+        if (input) {
+          input.value = '';
+          setTimeout(() => input.focus(), 50);
+        }
+      },
+
+      closeAdminLoginModal() {
+        const modal = document.getElementById('admin-login-modal');
+        if (modal) modal.classList.add('hidden');
+      },
+
+      submitAdminLogin(event) {
+        event.preventDefault();
+        const input = document.getElementById('admin-password-input');
+        const err = document.getElementById('admin-login-error');
+        const pwd = (input?.value || '').trim();
+
+        if (pwd === 'JuraAdmin2026!') {
+          this.closeAdminLoginModal();
+          this.unlockAdminSession(true);
+        } else if (err) {
+          err.classList.remove('hidden');
+        }
+      },
+
+      unlockAdminSession(openPanel = true) {
+        this.adminUnlocked = true;
+        sessionStorage.setItem('jurarare_admin_unlocked', '1');
+        const btn = document.getElementById('btn-admin-toggle');
+        if (btn) btn.classList.remove('hidden');
+        if (openPanel) {
+          this.adminMode = true;
+          const panel = document.getElementById('admin-panel');
+          if (panel) panel.classList.remove('hidden');
+        }
+      },
+
+      lockAdminSession() {
+        this.adminUnlocked = false;
+        this.adminMode = false;
+        this.xrayEnabled = false;
+        sessionStorage.removeItem('jurarare_admin_unlocked');
+        document.getElementById('btn-admin-toggle')?.classList.add('hidden');
+        document.getElementById('admin-panel')?.classList.add('hidden');
+        document.getElementById('admin-xray-box')?.classList.add('hidden');
+      },
+
+      populateAdminDaySelector() {
+        const select = document.getElementById('admin-day-select');
+        if (!select) return;
+        const baseDay = this.dailyEditionNumber - 1;
+        select.innerHTML = Array.from({ length: 10 }, (_, offset) => {
+          const dayIdx = baseDay + offset;
+          return `<option value="${dayIdx}">Dag ${offset + 1} (Udgave #${dayIdx + 1})</option>`;
+        }).join('');
+      },
+
+      selectAdminDay(val) {
+        this.selectedDayIndex = parseInt(val, 10) || 0;
+        this.startMode('daily');
+      },
+
+      toggleXray() {
+        this.xrayEnabled = !this.xrayEnabled;
+        const btn = document.getElementById('btn-xray-toggle');
+        if (btn) {
+          btn.textContent = this.xrayEnabled ? 'Til' : 'Fra';
+          btn.className = this.xrayEnabled
+            ? 'px-2.5 py-0.5 rounded-full text-xs font-medium bg-loft-amberLight text-loft-amber border border-loft-amber/30 transition-colors'
+            : 'px-2.5 py-0.5 rounded-full text-xs font-medium bg-loft-subtle text-loft-muted border border-loft-border transition-colors';
+        }
+        this.renderAdminXray();
+      },
+
+      loadSavedApiKey() {
+        const savedKey = localStorage.getItem('jurarare_gemini_api_key') || '';
+        const savedProxy = localStorage.getItem('jurarare_proxy_url') || '';
+        this.customApiKey = savedKey;
+        this.customProxyUrl = savedProxy;
+        const input = document.getElementById('admin-api-key-input');
+        const status = document.getElementById('api-key-status');
+        if (input && (savedKey || savedProxy)) {
+          input.value = savedProxy || savedKey;
+        }
+        if (status) {
+          status.textContent = savedProxy ? 'Proxy aktiv' : savedKey ? 'API-nøgle gemt' : '';
+        }
+      },
+
+      saveCustomApiKey() {
+        const input = document.getElementById('admin-api-key-input');
+        const status = document.getElementById('api-key-status');
+        const val = (input?.value || '').trim();
+        if (!val) {
+          localStorage.removeItem('jurarare_gemini_api_key');
+          localStorage.removeItem('jurarare_proxy_url');
+          this.customApiKey = '';
+          this.customProxyUrl = '';
+          if (status) status.textContent = 'Ryddet';
+          return;
+        }
+        if (val.startsWith('http://') || val.startsWith('https://')) {
+          localStorage.setItem('jurarare_proxy_url', val);
+          localStorage.removeItem('jurarare_gemini_api_key');
+          this.customProxyUrl = val;
+          this.customApiKey = '';
+          if (status) status.textContent = '✓ Proxy gemt';
+        } else {
+          localStorage.setItem('jurarare_gemini_api_key', val);
+          localStorage.removeItem('jurarare_proxy_url');
+          this.customApiKey = val;
+          this.customProxyUrl = '';
+          if (status) status.textContent = '✓ API-nøgle gemt';
+        }
+      },
+
+      toggleAdminMode() {
+        if (!this.adminUnlocked) {
+          this.openAdminLoginModal();
+          return;
+        }
+        this.adminMode = !this.adminMode;
+        const panel = document.getElementById('admin-panel');
+        if (panel) {
+          panel.classList.toggle('hidden', !this.adminMode);
+        }
+        this.renderAdminXray();
+      },
+
+      renderAdminXray() {
+        const box = document.getElementById('admin-xray-box');
+        const content = document.getElementById('admin-xray-content');
+        if (!box || !content) return;
+
+        if (!this.adminUnlocked || !this.xrayEnabled) {
+          box.classList.add('hidden');
+          return;
+        }
+
+        const q = this.roundQuestions[this.currentRoundIndex];
+        if (!q) return;
+
+        box.classList.remove('hidden');
+        content.innerHTML = (q.candidates || []).map(c => {
+          const safeAlias = this.escapeHtml(c.aliases?.[0] || c.label).replace(/'/g, "\\'");
+          return `
+            <div onclick="app.fillAnswerFromAdmin('${safeAlias}')" class="cursor-pointer p-2.5 rounded-xl bg-white hover:bg-loft-hover border border-loft-border flex items-center justify-between gap-2 text-xs transition-colors">
+              <span class="${c.valid ? 'text-loft-ink font-medium' : 'text-loft-terracotta'}">${c.valid ? '✓' : '✕'} ${this.escapeHtml(c.label)}</span>
+              <span class="font-mono text-loft-muted shrink-0">${c.valid ? `${c.rarity.toFixed(1).replace('.', ',')}%` : 'FÆLDE'}</span>
+            </div>
+          `;
+        }).join('');
+      },
+
+      fillAnswerFromAdmin(val) {
+        const input = document.getElementById('answer-search');
+        if (input && !input.disabled) {
+          input.value = val;
+          input.focus();
+        }
+      },
+
+      resetCurrentTestRun() {
+        this.startMode(this.mode);
+      },
+
+      openCatalogModal() {
+        const modal = document.getElementById('catalog-modal');
+        if (modal) modal.classList.remove('hidden');
+        this.renderCatalogModal('');
+      },
+
+      closeCatalogModal() {
+        const modal = document.getElementById('catalog-modal');
+        if (modal) modal.classList.add('hidden');
+      },
+
+      renderCatalogModal(filterQuery = '') {
+        const body = document.getElementById('catalog-modal-body');
+        const dayFilter = document.getElementById('catalog-day-filter')?.value || 'all';
+        if (!body) return;
+
+        const qLower = filterQuery.toLowerCase().trim();
+        const baseDay = this.dailyEditionNumber - 1;
+        const daysToRender = dayFilter === 'all'
+          ? Array.from({ length: 10 }, (_, i) => i)
+          : [parseInt(dayFilter, 10)];
+
+        body.innerHTML = daysToRender.map(offset => {
+          const dayIdx = baseDay + offset;
+          const qs = this.getDailyQuestions(dayIdx).filter(q => {
+            if (!qLower) return true;
+            const blob = `${q.domain} ${q.title} ${(q.candidates || []).map(c => `${c.label} ${c.lovgrundlag?.hjemmel || ''}`).join(' ')}`.toLowerCase();
+            return blob.includes(qLower);
+          });
+
+          if (!qs.length) return '';
+
+          return `
+            <div class="bg-white border border-loft-border rounded-2xl p-4 sm:p-5">
+              <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-loft-border">
+                <div class="font-serif text-lg text-loft-ink">Dag ${offset + 1} (Udgave #${dayIdx + 1})</div>
+                <button onclick="app.selectAdminDay(${dayIdx}); app.closeCatalogModal();" class="px-3 py-1 rounded-full bg-loft-forestLight text-loft-forest text-xs font-medium hover:bg-loft-forest hover:text-white transition-colors">
+                  Test dette sæt →
+                </button>
+              </div>
+              <div class="space-y-3">
+                ${qs.map((q, idx) => `
+                  <div class="p-3 rounded-xl bg-loft-bg border border-loft-border text-xs">
+                    <div class="font-mono text-[11px] text-loft-forest font-semibold">${idx + 1}. ${this.escapeHtml(q.domain)}</div>
+                    <div class="font-medium text-loft-ink mt-0.5 mb-2">${this.escapeHtml(q.title)}</div>
+                    <div class="space-y-1">
+                      ${(q.candidates || []).map(c => `
+                        <div class="flex justify-between gap-2 ${c.valid ? 'text-loft-muted' : 'text-loft-terracotta'}">
+                          <span>${c.valid ? '•' : '✕'} ${this.escapeHtml(c.label)}</span>
+                          <span class="font-mono shrink-0">${c.valid ? `${c.rarity}%` : 'Fælde'}</span>
+                        </div>
+                      `).join('')}
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        }).join('') || '<div class="text-center text-sm text-loft-muted py-8">Ingen spørgsmål matchede din søgning.</div>';
+      },
+
+      escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+    };
+
+    window.app = app;
+    window.addEventListener('DOMContentLoaded', () => app.init());
+  </script>
+</body>
+</html>
